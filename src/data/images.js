@@ -1,5 +1,5 @@
 // Todas las imágenes del sitio, ya optimizadas (AVIF/WebP/JPG en varios anchos).
-import portrait from "../assets/img/portrait.jpg?portrait";
+import portrait from "../assets/img/portrait.jpeg?portrait";
 
 import miauchat1 from "../assets/img/projects/miauchat-1.png?shot";
 import miauchat2 from "../assets/img/projects/miauchat-2.png?shot";

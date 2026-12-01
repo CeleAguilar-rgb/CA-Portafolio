@@ -21,24 +21,24 @@ export const projects = [
       en: "E2E architecture, data synchronization and P2P video calls",
     },
     desc: {
-      es: "Ecosistema de comunicación social y productividad con identidad visual felina que integra mensajería instantánea, videollamadas y herramientas de colaboración grupal.",
-      en: "Social communication and productivity ecosystem with a feline visual identity that integrates instant messaging, video calls and group collaboration tools.",
+      es: "Plataforma de comunicación y productividad con identidad visual felina: mensajería en tiempo real, videollamadas y herramientas de colaboración en grupo.",
+      en: "Communication and productivity platform with a feline visual identity: real-time messaging, video calls and group collaboration tools.",
     },
     challenge: {
-      es: "Liderar la arquitectura de punta a punta de forma autónoma, sincronizando flujos de datos complejos entre mensajería instantánea, señalización P2P para videollamadas y gestión de tareas.",
-      en: "Leading the end-to-end architecture autonomously, synchronizing complex data flows between instant messaging, P2P signaling for video calls and task management.",
+      es: "Liderar de forma autónoma la arquitectura de punta a punta, sincronizando tres flujos de datos distintos: mensajería en tiempo real, señalización P2P para videollamadas y gestión de tareas.",
+      en: "Independently leading the end-to-end architecture, synchronizing three distinct data flows: real-time messaging, P2P signaling for video calls and task management.",
     },
     features: {
       es: [
-        "Mensajería en tiempo real individual y grupal.",
+        "Mensajería en tiempo real, individual y grupal.",
         "Videollamadas 1:1 con WebRTC.",
-        "Sistema “Patiracha”: gamificación para desbloquear emojis.",
+        "“Patiracha”: sistema de gamificación que desbloquea emojis.",
         "Gestión de tareas y envío de correos integrados.",
       ],
       en: [
-        "Individual and group real-time messaging.",
+        "Real-time messaging, one-to-one and in groups.",
         "1:1 video calls with WebRTC.",
-        "“Patiracha” system: gamification to unlock emojis.",
+        "“Patiracha”: a gamification system that unlocks emojis.",
         "Integrated task management and email.",
       ],
     },
@@ -60,24 +60,24 @@ export const projects = [
       en: "Responsive layout, admin interfaces and navigation",
     },
     desc: {
-      es: "Plataforma desarrollada para la Facultad de Ciencias Físico Matemáticas de la UANL para administrar, visualizar y gestionar los proyectos estudiantiles, la asistencia y el staff de EXPO LMAD.",
-      en: "Platform built for the Faculty of Physics and Mathematics at UANL to manage and showcase student projects, attendance and staff during EXPO LMAD.",
+      es: "Plataforma de la Facultad de Ciencias Físico Matemáticas de la UANL que centraliza la administración y visualización de los proyectos estudiantiles, la asistencia y el staff de EXPO LMAD.",
+      en: "Platform for the Faculty of Physics and Mathematics at UANL that centralizes the administration and display of student projects, attendance and staff for EXPO LMAD.",
     },
     challenge: {
-      es: "Replicar con alta precisión diseños complejos de Figma solo con CSS, garantizar una experiencia responsive en todos los dispositivos y coordinar el trabajo con Git en un equipo multidisciplinario.",
-      en: "Replicating complex Figma designs precisely with plain CSS, ensuring a fully responsive experience on every device and coordinating work through Git in a multidisciplinary team.",
+      es: "Traducir diseños complejos de Figma a CSS puro con alta fidelidad, garantizar un comportamiento responsive en todos los dispositivos y coordinar el trabajo con Git en un equipo multidisciplinario.",
+      en: "Translating complex Figma designs into plain CSS with high fidelity, ensuring responsive behavior on every device and coordinating work through Git in a multidisciplinary team.",
     },
     features: {
       es: [
-        "Sistema de roles: maestros, estudiantes, admin, super admin y staff.",
+        "Sistema de roles: maestros, estudiantes, administradores, super administradores y staff.",
         "Dashboards dinámicos para gestionar, editar y aprobar proyectos.",
-        "Sidebar reutilizable y navegación optimizada para paneles.",
+        "Barra lateral reutilizable y navegación pensada para paneles administrativos.",
         "Registro de asistencia con códigos QR para conferencias y empresas.",
       ],
       en: [
         "Role system: teachers, students, admin, super admin and staff.",
         "Dynamic dashboards to manage, edit and approve projects.",
-        "Reusable sidebar and navigation optimized for admin panels.",
+        "Reusable sidebar and navigation designed for admin panels.",
         "QR attendance tracking for talks and companies.",
       ],
     },
@@ -99,12 +99,12 @@ export const projects = [
       en: "API design, Prisma integration and server logic",
     },
     desc: {
-      es: "Plataforma de descubrimiento visual tipo Pinterest. Mi rol principal fue desarrollar la API y la lógica de integración, con Prisma como ORM para conectar la base de datos con la interfaz en React.",
-      en: "Pinterest-style visual discovery platform. My main role was building the API and integration logic, using Prisma as the ORM to connect the database with the React interface.",
+      es: "Plataforma de descubrimiento visual tipo Pinterest. Desarrollé la API y la lógica de integración, con Prisma como ORM para conectar la base de datos con la interfaz en React.",
+      en: "Pinterest-style visual discovery platform. I built the API and integration logic, using Prisma as the ORM to connect the database with the React interface.",
     },
     challenge: {
-      es: "Construir una API robusta que comunicara la base de datos con el frontend existente, gestionando de forma eficiente estados como likes, comentarios y colecciones de cada usuario.",
-      en: "Building a robust API between the database and the existing frontend, efficiently handling state such as likes, comments and each user's collections.",
+      es: "Construir una API sólida entre la base de datos y el frontend existente, gestionando con eficiencia el estado de likes, comentarios y colecciones de cada usuario.",
+      en: "Building a solid API between the database and the existing frontend, efficiently handling the state of each user's likes, comments and collections.",
     },
     features: {
       es: [
