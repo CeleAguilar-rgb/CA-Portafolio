@@ -29,7 +29,8 @@ body.stage .scene.is-visible {
   visibility: visible;
 }
 
-body.stage .scene__inner {
+/* Capa propia solo para las escenas visibles (en celular, 7 capas de pantalla completa pesan). */
+body.stage .scene.is-visible .scene__inner {
   will-change: transform;
 }
 

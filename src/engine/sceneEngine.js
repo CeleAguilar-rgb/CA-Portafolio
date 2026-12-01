@@ -29,6 +29,7 @@ export function createSceneEngine() {
   let size = { w: 0, h: 0 };
   let current = -1;
   let revealed = new Set();
+  let near = new Set(); // escenas cercanas (actual ±1): pueden cargar imágenes; nunca se quitan
   let ro = null;
   let hasLayout = false;
 
@@ -46,6 +47,7 @@ export function createSceneEngine() {
   const getActiveIndex = () => Math.max(0, current);
   const getActiveId = () => scenes[Math.max(0, current)]?.id ?? null;
   const isRevealed = (id) => revealed.has(id);
+  const isNear = (id) => near.has(id);
   const getSceneIds = () => sceneIds;
   let sceneIds = [];
 
@@ -226,11 +228,22 @@ export function createSceneEngine() {
     });
 
     const cur = pa > 0.5 ? active : Math.max(0, active - 1);
+
+    // Marca como cercanas la escena actual y sus vecinas (para cargar sus imágenes a tiempo).
+    let nearChanged = false;
+    for (let k = cur - 1; k <= active + 1; k++) {
+      const id = scenes[k]?.id;
+      if (id && !near.has(id)) {
+        near = new Set(near).add(id);
+        nearChanged = true;
+      }
+    }
+
     if (cur !== current) {
       current = cur;
       root.dataset.navtone = scenes[cur].tone;
       emit();
-    } else if (revealChanged) {
+    } else if (revealChanged || nearChanged) {
       emit();
     }
 
@@ -341,5 +354,6 @@ export function createSceneEngine() {
     getActiveId,
     getSceneIds,
     isRevealed,
+    isNear,
   };
 }

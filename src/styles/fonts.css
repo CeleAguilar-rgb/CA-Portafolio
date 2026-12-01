@@ -1,5 +1,4 @@
-/* Fraunces con todos los ejes (wght, opsz, SOFT, WONK) y Nunito variable, servidas desde el propio sitio. */
-@import "@fontsource-variable/fraunces/full.css";
-@import "@fontsource-variable/fraunces/full-italic.css";
+/* Nunito variable, servida desde el propio sitio.
+   Fraunces se carga desde main.jsx según el dispositivo (ver loadFraunces). */
 @import "@fontsource-variable/nunito/wght.css";
 @import "@fontsource-variable/nunito/wght-italic.css";

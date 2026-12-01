@@ -135,6 +135,14 @@ En la fase 4: `translations.js` reemplazado por `i18n/`; las imágenes viven en 
 - Los diagramas (`Diagram.jsx`) traen sus etiquetas en ambos idiomas.
 - Al agregar texto nuevo: clave en `es.jsx` y `en.jsx`, o campo `{ es, en }` en `data/`.
 
+### Rendimiento (fase 7)
+- Imágenes dentro de escenas: `Picture` solo pide el archivo cuando la escena está cerca (actual ±1, vía `useSceneNear`); antes pinta el hueco con el mismo tamaño. Motivo: las escenas son fijas y `loading="lazy"` las considera en pantalla. Al cargar la portada solo baja el retrato.
+- Fraunces por dispositivo (`main.jsx`): con mouse la versión `full` (SOFT/WONK para el hover); táctil la `standard` (~120 KB menos). Se precargan normal e itálica latinas.
+- `will-change` solo en escenas visibles; letras del masthead sin `will-change`; en táctil el nav usa menos `backdrop-filter`.
+- Grano de papel: `src/assets/grain.png` (96 px, ~9 KB) en `body::after` con opacidad 0.05.
+- Medir siempre sobre el build (`npm run preview`, o `preview:lan` para el celular; `vite-preview` en `.claude/launch.json`); en dev las imágenes no se optimizan.
+- Pendiente de verificar en un celular real: fluidez de las transiciones (sobre todo ola, papel rasgado y burbujas), barra del navegador al hacer scroll y huellitas al tocar.
+
 ## Orden de implementación
 1. ~~Limpieza + tokens + fuentes + esqueleto de rutas.~~ (hecha)
 2. ~~Motor con escenas vacías.~~ (hecha; incluye el port de las 6 transiciones con calidad baja en táctil)
@@ -142,4 +150,4 @@ En la fase 4: `translations.js` reemplazado por `i18n/`; las imágenes viven en 
 4. ~~Secciones con contenido.~~ (hecha)
 5. ~~Página de proyecto + curtain.~~ (hecha)
 6. ~~Inglés.~~ (hecha)
-7. Pase de rendimiento en celular real.
+7. ~~Pase de rendimiento en celular real.~~ (hecho lo medible en el navegador; falta la prueba en un celular real)

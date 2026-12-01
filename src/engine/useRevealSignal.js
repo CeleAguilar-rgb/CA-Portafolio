@@ -24,3 +24,17 @@ export function useRevealSignal(ref, active, { amount = 0.3 } = {}) {
   if (active !== undefined) return active;
   return inScene ? sceneRevealed : inView;
 }
+
+/**
+ * ¿Ya puede cargar recursos pesados (imágenes)? Dentro de una <Scene>: cuando la escena está
+ * cerca de la actual (las escenas son fijas, así que `loading="lazy"` no sirve). Fuera: siempre.
+ */
+export function useSceneNear() {
+  const engine = useContext(SceneEngineContext);
+  const sceneId = useContext(SceneIdContext);
+  const inScene = Boolean(engine && sceneId);
+  return useSyncExternalStore(
+    inScene ? engine.subscribe : noopSubscribe,
+    () => (inScene ? engine.isNear(sceneId) : true),
+  );
+}

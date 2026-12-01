@@ -137,3 +137,15 @@ input:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* Grano de papel: mosaico de ruido estático, muy tenue, encima de todo. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  background: url("../assets/grain.png") repeat;
+  background-size: 96px 96px;
+  opacity: 0.05;
+  pointer-events: none;
+}

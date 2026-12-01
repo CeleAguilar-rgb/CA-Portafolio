@@ -153,6 +153,19 @@ html[data-navtone="ink"] .site-nav__menu:hover {
   }
 }
 
+/* Táctil: menos desenfoque detrás del nav (caro de pintar sobre escenas que se mueven). */
+@media (pointer: coarse) {
+  .site-nav {
+    background: rgba(243, 236, 224, 0.86);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  html[data-navtone="ink"] .site-nav {
+    background: rgba(46, 41, 38, 0.86);
+  }
+}
+
 @media (max-width: 400px) {
   .site-nav__cta {
     display: none;

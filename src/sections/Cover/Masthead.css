@@ -17,7 +17,6 @@
 
 .masthead .mc {
   display: inline-block;
-  will-change: transform;
 }
 
 @keyframes masthead-up {
