@@ -1,0 +1,26 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.curtain__bar {
+  position: absolute;
+  top: -2%;
+  height: 104%;
+  transform: translateY(-105%);
+}
+
+.curtain__label {
+  position: relative;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(48px, 9vw, 140px);
+  font-style: italic;
+  white-space: nowrap;
+  opacity: 0;
+}

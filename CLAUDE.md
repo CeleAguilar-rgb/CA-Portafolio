@@ -120,11 +120,18 @@ En la fase 4: `translations.js` reemplazado por `i18n/`; las imágenes viven en 
 - Cursor de huella, huellitas y modo CRT (botón del colofón o código Konami) viven en `RootLayout`.
 - Decisiones de implementación distintas a lo planeado: el índice superpuesto y el cambio de pestaña en Herramientas usan CSS (clip-path y keyframes escalonados), no motion; la mesa de luz usa la animación CSS de "caer" del prototipo. El sello giratorio del CSS del prototipo no se usa (no estaba en su HTML).
 
+### Página de proyecto y cortina (implementado en la fase 5)
+- `pages/ProjectPage/`: apertura (kick, título, enfoque, captura inclinada), artículo con capitular y cita del reto, "Lo que hace", antes/después (`BeforeAfter`, range invisible), galería (`Gallery`, scroll-snap + flechas + teclado) o diagrama, ficha técnica sticky (`TechSheet`), siguiente reportaje y colofón.
+- Fuera del motor, la página alimenta `--scroll-progress` con su propio listener. Cada página pone su `<title>` (React 19 lo sube al `<head>`).
+- `SceneLink` (`components/nav/`): ancla `#id` dentro de la revista, `Link` a `/#id` fuera. Úsalo en todo lo que pueda aparecer en ambos lados (el colofón).
+- Cortina entre rutas: `transition/RouteTransition.jsx` usa `useBlocker` para retener la navegación (links y atrás/adelante) hasta que `Curtain` tapa la pantalla, deja pasar y destapa al montarse la ruta nueva. Solo cambia de ruta, no de hash. Con movimiento reducido no hay cortina. `Curtain` usa Web Animations API (no motion).
+- `history.scrollRestoration = "manual"` (en `main.jsx`): el scroll lo manejan el motor y la cortina.
+
 ## Orden de implementación
 1. ~~Limpieza + tokens + fuentes + esqueleto de rutas.~~ (hecha)
 2. ~~Motor con escenas vacías.~~ (hecha; incluye el port de las 6 transiciones con calidad baja en táctil)
 3. ~~Afinar transiciones y movimiento de escena (letras voladoras de la portada, reveals con motion, revisar el iris tinta sobre tinta del colofón).~~ (hecha)
 4. ~~Secciones con contenido.~~ (hecha)
-5. Página de proyecto + curtain.
+5. ~~Página de proyecto + curtain.~~ (hecha)
 6. Inglés.
 7. Pase de rendimiento en celular real.

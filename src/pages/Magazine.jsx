@@ -34,6 +34,7 @@ export default function Magazine() {
   const t = useT().nav;
   return (
     <SceneEngineProvider>
+      <title>Celeste Aguilar · Portafolio</title>
       <HashSync />
       <Nav />
       <SceneDots />

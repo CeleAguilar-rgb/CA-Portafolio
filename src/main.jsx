@@ -16,6 +16,9 @@ preload.href = frauncesUrl;
 preload.crossOrigin = "anonymous";
 document.head.appendChild(preload);
 
+// El scroll lo manejan el motor de escenas y la cortina entre rutas.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />

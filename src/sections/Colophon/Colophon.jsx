@@ -3,6 +3,7 @@ import { useT } from "../../i18n/text.js";
 import { coverProjects } from "../../data/projects.js";
 import { site } from "../../data/site.js";
 import { useCrt } from "../../components/cursor/crt.js";
+import SceneLink from "../../components/nav/SceneLink.jsx";
 import "./Colophon.css";
 
 export default function Colophon() {
@@ -23,10 +24,10 @@ export default function Colophon() {
           <nav className="colophon__cols" aria-label={c.sections}>
             <div>
               <h4>{c.sections}</h4>
-              <a href="#sobre">{t.nav.about}</a>
-              <a href="#herramientas">{t.nav.tools}</a>
-              <a href="#proyectos">{t.nav.projects}</a>
-              <a href="#extras">{t.nav.extras}</a>
+              <SceneLink to="sobre">{t.nav.about}</SceneLink>
+              <SceneLink to="herramientas">{t.nav.tools}</SceneLink>
+              <SceneLink to="proyectos">{t.nav.projects}</SceneLink>
+              <SceneLink to="extras">{t.nav.extras}</SceneLink>
             </div>
             <div>
               <h4>{c.projects}</h4>
@@ -54,9 +55,9 @@ export default function Colophon() {
             <button type="button" className="colophon__crt" onClick={toggleCrt}>
               {c.crt}
             </button>
-            <a className="btn" href="#inicio">
+            <SceneLink className="btn" to="inicio">
               {c.top}
-            </a>
+            </SceneLink>
           </span>
         </div>
       </div>

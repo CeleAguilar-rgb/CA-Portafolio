@@ -1,0 +1,29 @@
+.browser {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ink);
+  box-shadow: 0 40px 80px -40px rgba(28, 25, 23, 0.85);
+}
+
+.browser__bar {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  background: var(--char);
+}
+
+.browser__bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pillow);
+}
+
+.browser img,
+.browser .diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
