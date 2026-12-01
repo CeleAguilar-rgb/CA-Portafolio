@@ -71,8 +71,10 @@ Estilos: CSS plano co-localizado (`Componente.css` junto al `.jsx`) + tokens glo
 - `useT()` para textos de interfaz (`i18n/es.js`, `i18n/en.js`). El contenido vive en `data/` con campos `{ es, en }`.
 
 ### Contenido
-- Reales (`src/data/projects.js`): **MiauChat, EXPO LMAD, Pixplore, VinculaPSI, Kairo, Komorebi** (capturas de VinculaPSI y Kairo tomadas con Playwright; las de Kairo son del modo demo).
-- Dummy, marcado con `demo: true` para retirarlo fácil: Bot de marketing (a la espera de su contexto real). Extras ya usa fotos reales (`src/assets/img/extras/`). Los videos de stop motion van como fragmentos de ~6 s sin audio (`src/assets/video/`, ~60-250 KB cada uno; 4 clips: Loneliness, Creepy Christmas, dodgeball y rig facial) con `components/ui/ClipPlayer.jsx`: no cargan ni reproducen hasta que se toca el botón. No subir los videos completos. Ya se quitaron los demás ejemplos y sus imágenes. Los casos de trabajo sin capturas usan diagramas SVG (`diag: 'arch' | 'flow'`).
+- Reales (`src/data/projects.js`): **MiauChat, EXPO LMAD, Pixplore, VinculaPSI, Kairo, Komorebi** y el caso de trabajo **Marketing AI** (sin capturas: usa el diagrama SVG `diag: 'arch'` de `components/ui/Diagram.jsx`). Capturas de VinculaPSI y Kairo tomadas con Playwright; las de Kairo son del modo demo. Ya no queda contenido de ejemplo (`demo: true` sigue soportado por si se agrega).
+- Extras: fotos, stop motion, ilustración y animación reales (`src/assets/img/extras/`). Los videos van como fragmentos de ~6 s sin audio (`src/assets/video/`, ~60-250 KB cada uno) con `components/ui/ClipPlayer.jsx`: no cargan ni reproducen hasta que se toca el botón. No subir los videos completos.
+- Portada: "En este número" sale de `coverOrder` en `projects.js` (Kairo, VinculaPSI, EXPO LMAD, MiauChat).
+- Logo de la pestaña: `public/favicon.svg` (C en papel sobre tinta con punto caramelo) + `favicon-32.png` y `apple-touch-icon.png`.
 - Proyecto: `slug, cat[], work, year, prod, role, focus, desc, challenge, features[], tech[], link, repo, imgs[], caps[], ba?{before,after}, diag?` (textos en `{es,en}`).
 
 ### Íconos

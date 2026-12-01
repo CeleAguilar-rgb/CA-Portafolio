@@ -102,7 +102,7 @@ export const es = {
     mainShot: (t) => `Pantalla principal de ${t}`,
     otherShot: (t) => `Otra vista de ${t}`,
     shotAlt: (t) => `Captura de ${t}`,
-    diagramCaption: "Diagrama de ejemplo; en un caso de trabajo, los diagramas sustituyen a las capturas internas.",
+    diagramCaption: "Diagrama del sistema; en un caso de trabajo, los diagramas sustituyen a las capturas internas.",
     sheet: "Ficha técnica",
     number: (n) => `Nº ${n}`,
     product: "Producto",

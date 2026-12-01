@@ -102,7 +102,7 @@ export const en = {
     mainShot: (t) => `${t} main screen`,
     otherShot: (t) => `Another view of ${t}`,
     shotAlt: (t) => `Screenshot of ${t}`,
-    diagramCaption: "Sample diagram; in a work case, diagrams stand in for internal screenshots.",
+    diagramCaption: "System diagram; in a work case, diagrams stand in for internal screenshots.",
     sheet: "Spec sheet",
     number: (n) => `No. ${n}`,
     product: "Product",
