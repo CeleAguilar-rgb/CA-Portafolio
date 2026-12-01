@@ -1,6 +1,7 @@
 export const projectsData = [
   {
     id: 1,
+    slug: "miauchat",
     title: "MiauChat",
     role: {
       es: "Fullstack Architect & Lead Developer",
@@ -44,6 +45,7 @@ export const projectsData = [
 
   {
     id: 2,
+    slug: "expo-lmad",
     title: "EXPO LMAD",
     role: {
       es: "Desarrolladora Frontend",
@@ -84,6 +86,7 @@ export const projectsData = [
 
   {
     id: 3,
+    slug: "pixplore",
     title: "Pixplore",
     role: {
       es: "Desarrolladora Fullstack (API & Backend Logic)",

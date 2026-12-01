@@ -1,13 +1,23 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url";
 
-import './css/style.css'
-import './css/animations.css'
-import './css/responsive.css'
-import App from './App.jsx'
+import "./styles/fonts.css";
+import "./styles/tokens.css";
+import "./styles/base.css";
+import App from "./app/App.jsx";
 
-createRoot(document.getElementById('root')).render(
+// Precarga la Fraunces de la portada para que el titular no cambie de fuente al aparecer.
+const preload = document.createElement("link");
+preload.rel = "preload";
+preload.as = "font";
+preload.type = "font/woff2";
+preload.href = frauncesUrl;
+preload.crossOrigin = "anonymous";
+document.head.appendChild(preload);
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
   </StrictMode>,
-)
+);

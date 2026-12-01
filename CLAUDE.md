@@ -1,0 +1,103 @@
+# CA-Portafolio · v2
+
+Portafolio de Celeste Aguilar. React 19 + Vite. Prototipo de referencia: https://claude.ai/artifact/MYRqaoqc4HALye2oLvjocC (léelo con la herramienta de artefactos, no con fetch).
+
+## Concepto
+
+- Revista vintage que se hojea con scroll. **No es una página larga**: cada sección es una escena fija a pantalla completa; la siguiente entra encima con su transición y la anterior se encoge (scale ~0.93) y oscurece (`--dim` hasta 0.6).
+- Orden y transición de entrada: Portada (sin fx) → Sobre mí (`tear`, papel rasgado) → Herramientas (`blinds`, persianas) → Proyectos (`wave`, ola) → Extras (`bubbles`, burbujas) → Contacto (`shutter`, compuertas) → Colofón/footer (`iris`).
+- Entre escenas hay una pausa de scroll a propósito ("aire"): entrada `T = 1.15 × vh`, pausa `0.85 × vh`, más el contenido que sobre de la escena (se desplaza dentro de ella).
+- La página de cada proyecto es de lectura normal (sin escenas): portada del reportaje, cuerpo con capitular y cita del reto, "Lo que hace", galería con flechas, antes/después arrastrable (si hay `ba`), ficha técnica sticky, siguiente reportaje.
+- En celular debe sentirse igual de "cine": portada que cabe en una pantalla, mesa de luz en 2 columnas, huellita al tocar, puntos de escena a la derecha.
+
+### Descartado (no reintroducir)
+Inclinación de elementos según velocidad del scroll · carrusel horizontal de proyectos (Proyectos es **mesa de luz**) · etiquetas de "Transición:" · grano animado · dorado amarillo.
+
+## Diseño
+
+- Paleta: tinta `#1C1917`, papel `#F3ECE0`, café `#6B4A35` y **un solo acento caramelo `#C98B5B`**. Neutros de apoyo del prototipo: `--char #2E2926`, `--sheet #FAF6EE`, `--bone #E2D6C3`, `--pillow #A68F76`.
+- Tipografía: Fraunces (variable, ejes SOFT/WONK; `.wonk:hover` los activa) + Nunito.
+- Cada escena tiene `data-tone="paper|ink"`; el nav y el cursor cambian de tono según la escena activa (`html[data-navtone]`).
+- Grano estático sutil (PNG pequeño en mosaico, no SVG `feTurbulence` a pantalla completa).
+- Respetar `prefers-reduced-motion`: progreso salta a 0/1, sin curtain, sin magnetismo ni letras voladoras.
+
+## Arquitectura
+
+### Estructura
+```
+src/
+  main.jsx
+  app/        App.jsx · routes.jsx · RootLayout.jsx
+  engine/     SceneEngineProvider.jsx · Scene.jsx · transitions.js · hooks.js
+  transition/ Curtain.jsx · useCurtainNavigation.js
+  i18n/       LanguageProvider.jsx · es.js · en.js
+  data/       projects.js · tools.js · experience.js · extras.js · toolIcons.js
+  components/ nav/ (Nav, IndexOverlay, SceneDots, ProgressBar)
+              cursor/ (PawCursor, PawPrints)
+              ui/ (Button, Magnetic, ToolChip, BrowserFrame, SplitText)
+  sections/   Cover/ (Terminal) · About · Tools · Projects/ (LightTable) · Extras · Contact · Colophon
+  pages/      Magazine.jsx · ProjectPage/ (Gallery, BeforeAfter, TechSheet, NextProject) · NotFound.jsx
+  styles/     tokens.css · base.css · fonts.css
+  assets/img/
+```
+Estilos: CSS plano co-localizado (`Componente.css` junto al `.jsx`) + tokens globales. No CSS Modules (los selectores por tono `[data-tone=ink] …` cruzan componentes).
+
+### Motor de escenas (hook propio, scroll nativo)
+- **Sin GSAP ScrollTrigger y sin Lenis.** Todas las escenas son `position: fixed`; un spacer da el largo total; un loop rAF reparte el progreso. Portar la lógica de `layout()`/`tick()` del prototipo.
+- `SceneEngineProvider` guarda refs (escenas, spacer) y en cada frame escribe **directo al DOM**: `--p`, `--dim`, `transform`, clip-path/máscara. Nunca `setState` por frame.
+- A React solo llegan cambios discretos vía `useSyncExternalStore`: escena activa (nav, puntos, tono) y "revelada" por escena (una vez, cuando `p ≥ 0.35`).
+- API: `<Scene id fx tone>`, `useGoToScene()`, `useActiveScene()`, `useSceneRevealed(id)`, `useSceneFrame(cb)` (suscriptores por frame, p. ej. letras de la portada que salen volando).
+- Saltos de rueda: suavizar interpolando (lerp) el progreso dentro del motor. Si algún día no basta, Lenis entraría como fuente de scroll sin tocar el resto.
+- `transitions.js`: las 6 fx como funciones puras `(el, p, w, h, quality)`. En táctil `quality` baja: polígonos cada 60px (no 30), 5 burbujas (no 9).
+- Solo se escribe en las 2 escenas visibles; el resto `visibility:hidden` + `inert`.
+- Relayout en resize (ignorar cambios de alto < 150px por la barra del navegador móvil), `document.fonts.ready` y `load`. Debe ser idempotente con StrictMode.
+- El motor solo se monta en `/` (Magazine); al salir quita la clase `stage` del body.
+
+### framer-motion → paquete `motion`
+- Importar de `motion/react` con `LazyMotion` + `domAnimation` y el componente `m`.
+- Úsalo para: índice superpuesto (AnimatePresence), cambio de pestaña en Herramientas, filtro de la mesa de luz, reveals, curtain (`useAnimate`).
+- Los reveals se disparan con `useSceneRevealed`, **no** con `whileInView` (las escenas fijas siempre están "en vista"). Nada ligado al scroll pasa por motion: eso es del motor.
+
+### Rutas (react-router v7, modo librería)
+- `/` revista, con hash por escena (`/#proyectos`) → `goToScene`.
+- `/proyectos/:slug` página del proyecto (lazy).
+- `*` 404 con el mismo estilo.
+- Curtain de barras en `RootLayout`, fuera de las rutas, con patrón `displayLocation`: cambia la URL → tapar → cambiar ruta mostrada → destapar. Así funciona igual con links, atrás/adelante y comandos de la terminal (`ver miauchat`).
+- Al volver a `/` desde un proyecto, restaurar el scroll guardado (la mesa de luz).
+- Hosting: **Vercel**. `vercel.json` con rewrite SPA de todas las rutas a `/index.html`.
+
+### Idioma ES/EN
+- `LanguageProvider`: localStorage → `navigator.language` → `es`. Actualiza `<html lang>`. Sin prefijo de idioma en la URL (opcional `?lang=en` para compartir).
+- `useT()` para textos de interfaz (`i18n/es.js`, `i18n/en.js`). El contenido vive en `data/` con campos `{ es, en }`.
+
+### Contenido
+- Reales (base: `src/data/projects.js` actual): **MiauChat, EXPO LMAD, Pixplore**.
+- Dummy, marcado con `demo: true` para retirarlo fácil: experiencia "Empresa Ejemplo", Bot de marketing, Panel de reportes, Portal escolar, Recetario, Café Nube, Inventario, y sus imágenes (las del artefacto). Los casos de trabajo sin capturas usan diagramas SVG (`diag: 'arch' | 'flow'`).
+- Proyecto: `slug, cat[], work, year, prod, role, focus, desc, challenge, features[], tech[], link, repo, imgs[], caps[], ba?{before,after}, diag?` (textos en `{es,en}`).
+
+### Íconos
+`react-icons/si` (Simple Icons) con mapa explícito en `data/toolIcons.js` (nombre de herramienta → componente) para empaquetar solo lo usado; si no hay ícono, monograma de 2 letras. Huella y flechas como SVG propios. Nada de íconos por CDN en runtime.
+
+### Rendimiento móvil
+- Imágenes: `vite-imagetools` → AVIF/WebP en varios tamaños con `<picture>`, `loading="lazy"` fuera de la portada.
+- Fuentes self-hosted: `@fontsource-variable/fraunces` (con SOFT/WONK) y `@fontsource-variable/nunito`, con preload. Sin `@import` de Google Fonts.
+- Cursor de huella solo con `pointer: fine`; en táctil solo huellita al tocar. Botones magnéticos solo `pointer: fine`.
+- Alturas con `svh`/`lvh`. Probar en celular real.
+
+## Limpieza v1 → v2
+Hecha en la fase 1 (AOS, plantilla de Vite, componentes y CSS de v1, ruido e íconos PNG; `Diseño base/` movido a `D:\Proyectos personales\CA-Portafolio-diseno-base\`).
+Queda: `src/data/translations.js` (v1) se reemplaza por `i18n/` en la fase 6; las capturas de `public/assets/projects/` pasan a `src/assets/img/` con `vite-imagetools` en la fase 4; Komorebi sigue comentado en `projects.js` (no listo).
+
+## Convenciones
+- Tokens en `src/styles/tokens.css`. El acento se llama `--caramel` (en el prototipo era `--gold`).
+- Fuentes: familias `"Fraunces Variable"` y `"Nunito Variable"` (fontsource). La Fraunces latina normal se precarga desde `main.jsx`.
+- Dev server para el navegador integrado: `.claude/launch.json` (`vite-dev`, puerto 5173).
+
+## Orden de implementación
+1. ~~Limpieza + tokens + fuentes + esqueleto de rutas.~~ (hecha)
+2. Motor con escenas vacías.
+3. Transiciones.
+4. Secciones con contenido.
+5. Página de proyecto + curtain.
+6. Inglés.
+7. Pase de rendimiento en celular real.

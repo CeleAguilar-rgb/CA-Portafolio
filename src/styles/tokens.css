@@ -1,0 +1,48 @@
+:root {
+  /* Paleta: tinta, papel, café y un solo acento caramelo */
+  --ink: #1c1917;
+  --paper: #f3ece0;
+  --leather: #6b4a35;
+  --caramel: #c98b5b;
+
+  /* Neutros de apoyo */
+  --char: #2e2926;
+  --sheet: #faf6ee;
+  --bone: #e2d6c3;
+  --pillow: #a68f76;
+  --blush: #e6b3a3;
+  --muted: #4a3f37;
+
+  /* Tipografía */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-body: "Nunito Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.3, 1.35, 0.4, 1);
+
+  /* Espaciado lateral de sección */
+  --gutter: max(6vw, 18px);
+  --wrap: 1240px;
+
+  /* Capas */
+  --z-scene: 1;
+  --z-nav: 40;
+  --z-dots: 41;
+  --z-grain: 50;
+  --z-bar: 60;
+  --z-overlay: 80;
+  --z-crt: 90;
+  --z-curtain: 95;
+  --z-cursor: 100;
+
+  color-scheme: light;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+  }
+}
