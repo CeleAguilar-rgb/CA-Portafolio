@@ -44,6 +44,34 @@ body.stage .scene::after {
   pointer-events: none;
 }
 
+/* Borde caramelo del iris, justo dentro del círculo; solo existe mientras dura la transición. */
+body.stage .scene[data-fx="iris"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 7;
+  width: calc(var(--iris-r, 0px) * 2);
+  height: calc(var(--iris-r, 0px) * 2);
+  border: 3px solid var(--caramel);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+body.stage .scene[data-fx="iris"]:not([style*="--iris-r"])::before {
+  display: none;
+}
+
+/* El contenido aparece a medida que la escena entra (usa --p del motor). */
+.scene-fade {
+  opacity: 1;
+}
+
+body.stage .scene-fade {
+  opacity: clamp(0, calc((var(--p, 1) - 0.35) * 2.2), 1);
+}
+
 .scene-spacer {
   pointer-events: none;
 }

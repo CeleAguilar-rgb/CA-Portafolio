@@ -1,0 +1,83 @@
+.tool-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+
+.tool-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.tool-icon__mono {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tool-chip {
+  position: relative;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1.5px solid rgba(28, 25, 23, 0.2);
+  border-radius: 999px;
+  background: rgba(250, 246, 238, 0.6);
+  font-size: 15px;
+  font-weight: 800;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    translate 0.3s;
+}
+
+.tool-chip:hover {
+  border-color: var(--leather);
+  background: var(--leather);
+  color: var(--paper);
+  translate: 0 -3px;
+}
+
+.tool-chip[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 5;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  pointer-events: none;
+}
+
+.tool-chip:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: none) {
+  .tool-chip[data-tip]::after {
+    display: none;
+  }
+}

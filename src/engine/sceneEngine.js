@@ -234,7 +234,7 @@ export function createSceneEngine() {
       emit();
     }
 
-    frameSubs.forEach((fn) => fn({ y, w, h: vh, scenes }));
+    frameSubs.forEach((fn) => fn({ y, w, h: vh, scenes, reduced }));
   }
 
   // ---------- navegación ----------

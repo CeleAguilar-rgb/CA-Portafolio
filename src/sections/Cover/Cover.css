@@ -1,0 +1,125 @@
+.cover {
+  padding: clamp(84px, 12vh, 120px) var(--gutter) clamp(50px, 8vh, 90px);
+}
+
+.cover__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.cover__tag {
+  margin: 0 0 34px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.25);
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 700;
+}
+
+.cover__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+}
+
+.cover__lines h3 {
+  margin-bottom: 14px;
+  color: var(--leather);
+  font: 900 15px var(--font-body);
+}
+
+.cover__lines a {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 4px 10px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(28, 25, 23, 0.18);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cover__lines b {
+  grid-row: span 2;
+  color: var(--leather);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.cover__lines strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.cover__lines span {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.cover__lines a:hover strong {
+  text-decoration: underline 2px var(--caramel);
+  text-underline-offset: 4px;
+}
+
+.cover__lead {
+  margin: 0 0 24px;
+  font-size: 18px;
+}
+
+@media (max-width: 1020px) {
+  .cover__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cover__term {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+/* Celular: la portada cabe en una pantalla. */
+@media (max-width: 640px) {
+  .cover {
+    padding-top: 78px;
+    padding-bottom: 30px;
+  }
+
+  .cover__top {
+    font-size: 11px;
+  }
+
+  .cover__top span:nth-child(2) {
+    display: none;
+  }
+
+  .cover__tag {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    font-size: 16px;
+  }
+
+  .cover__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .cover__lines {
+    display: none;
+  }
+
+  .cover__lead {
+    margin: 0 0 16px;
+    font-size: 16px;
+  }
+}

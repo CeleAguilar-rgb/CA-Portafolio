@@ -86,7 +86,7 @@ Estilos: CSS plano co-localizado (`Componente.css` junto al `.jsx`) + tokens glo
 
 ## Limpieza v1 → v2
 Hecha en la fase 1 (AOS, plantilla de Vite, componentes y CSS de v1, ruido e íconos PNG; `Diseño base/` movido a `D:\Proyectos personales\CA-Portafolio-diseno-base\`).
-Queda: `src/data/translations.js` (v1) se reemplaza por `i18n/` en la fase 6; las capturas de `public/assets/projects/` pasan a `src/assets/img/` con `vite-imagetools` en la fase 4; Komorebi sigue comentado en `projects.js` (no listo).
+En la fase 4: `translations.js` reemplazado por `i18n/`; las imágenes viven en `src/assets/img/` (las reales vienen del repo; las de `demo/` del prototipo). Komorebi sigue comentado al final de `projects.js` (no listo; su imagen ya está en `assets/img/projects/`).
 
 ## Convenciones
 - Tokens en `src/styles/tokens.css`. El acento se llama `--caramel` (en el prototipo era `--gold`).
@@ -101,11 +101,30 @@ Queda: `src/data/translations.js` (v1) se reemplaza por `i18n/` en la fase 6; la
 - Los enlaces `<a href="#escena">` los intercepta el motor. Los de ruta (`/#proyectos`) los resuelve `HashSync` en `Magazine.jsx`: salto instantáneo al montar, animado si cambia el hash después. Ojo con StrictMode: no usar refs tipo "primera vez" en efectos.
 - Para probarlo en el navegador integrado, el panel debe estar visible (oculto, rAF se pausa y `innerHeight` vale 0).
 
+### Movimiento (implementado en la fase 3)
+- `<SplitText as="h2">Sobre <em>mí</em></SplitText>`: letras que entran girando (`.ch`, giro estable por índice). Acepta `<em>`; pone `aria-label` con el texto plano; con movimiento reducido muestra el texto normal.
+- `<Reveal i={n}>`: sube y aparece con `motion` (cascada de 110 ms por paso). `as="p"` etc.
+- Ambos usan `useRevealSignal`: dentro de una `<Scene>` se disparan cuando la escena se revela; fuera de escenas (página de proyecto), al entrar en pantalla.
+- `sections/Cover/Masthead.jsx`: cabecera de la portada; palabras entran al cargar y las letras salen volando con `useSceneFrame` cuando empieza la siguiente escena.
+- `.scene-fade` en el contenedor de una escena: el contenido aparece con `--p` mientras entra (no en la portada).
+- El iris dibuja un borde caramelo (`--iris-r`) para que el colofón, tinta sobre tinta, se note al entrar.
+- motion: `LazyMotion strict` + `MotionConfig reducedMotion="user"` en `RootLayout`; las funciones (`domAnimation`) se cargan aparte desde `app/motionFeatures.js`. Usar siempre `m.*`.
+
+### Contenido y secciones (implementado en la fase 4)
+- Datos en `src/data/`: `projects.js` (con `projectBySlug`, `projectsByYear`, `coverProjects`), `tools.js`, `experience.js`, `extras.js`, `site.js` (correo, GitHub, LinkedIn, `cv` vacío hasta tener el PDF), `toolIcons.js`, `images.js`.
+- Imágenes: importar en `data/images.js` con `?shot` (capturas) o `?portrait` y pintarlas con `<Picture>`; los presets están en `vite.config.js`.
+- Textos de interfaz en `i18n/es.jsx` (puede llevar JSX para `<em>`); se leen con `useT()`. Campos de contenido `{ es, en }` se leen con `tx(campo, lang)`. `useLang()` devuelve `"es"` hasta la fase 6.
+- Secciones en `src/sections/*`; `pages/Magazine.jsx` las monta, cada una dentro de su `<Scene>`.
+- Diagramas de casos de trabajo: `components/ui/Diagram.jsx` (`arch`, `flow`).
+- `Button` (`components/ui/Button.jsx`): `href` con `/` usa el router, `#` lo resuelve el motor, `http` abre fuera; `magnetic` solo con mouse.
+- Cursor de huella, huellitas y modo CRT (botón del colofón o código Konami) viven en `RootLayout`.
+- Decisiones de implementación distintas a lo planeado: el índice superpuesto y el cambio de pestaña en Herramientas usan CSS (clip-path y keyframes escalonados), no motion; la mesa de luz usa la animación CSS de "caer" del prototipo. El sello giratorio del CSS del prototipo no se usa (no estaba en su HTML).
+
 ## Orden de implementación
 1. ~~Limpieza + tokens + fuentes + esqueleto de rutas.~~ (hecha)
 2. ~~Motor con escenas vacías.~~ (hecha; incluye el port de las 6 transiciones con calidad baja en táctil)
-3. Afinar transiciones y movimiento de escena (letras voladoras de la portada, reveals con motion, revisar el iris tinta sobre tinta del colofón).
-4. Secciones con contenido.
+3. ~~Afinar transiciones y movimiento de escena (letras voladoras de la portada, reveals con motion, revisar el iris tinta sobre tinta del colofón).~~ (hecha)
+4. ~~Secciones con contenido.~~ (hecha)
 5. Página de proyecto + curtain.
 6. Inglés.
 7. Pase de rendimiento en celular real.

@@ -14,6 +14,7 @@ function setMask(el, image, size, position) {
 
 export function clearFx(el) {
   el.style.clipPath = "";
+  el.style.removeProperty("--iris-r");
   setMask(el, "", "", "");
 }
 
@@ -102,8 +103,12 @@ export const FX = {
     setMask(el, "linear-gradient(#000,#000),linear-gradient(#000,#000)", `${half},${half}`, "0% 0%,100% 0%");
   },
 
-  // Iris: círculo que se abre desde el centro.
-  iris(el, p) {
-    el.style.clipPath = `circle(${(easeOutCubic(p) * 76).toFixed(2)}% at 50% 50%)`;
+  // Iris: círculo que se abre desde el centro. Publica --iris-r para dibujar su borde
+  // (el colofón entra tinta sobre tinta y sin borde no se notaría).
+  iris(el, p, w, h) {
+    // 76% en circle() se mide sobre hypot(w,h)/√2.
+    const r = easeOutCubic(p) * 0.76 * (Math.hypot(w, h) / Math.SQRT2);
+    el.style.clipPath = `circle(${r.toFixed(1)}px at 50% 50%)`;
+    el.style.setProperty("--iris-r", `${r.toFixed(1)}px`);
   },
 };

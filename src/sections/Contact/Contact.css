@@ -1,0 +1,33 @@
+.contact {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  text-align: center;
+}
+
+.contact__title {
+  margin: 6px 0 24px;
+  font-size: clamp(58px, 11vw, 160px);
+  font-weight: 500;
+}
+
+.contact p {
+  max-width: 46ch;
+  margin: 0 auto 34px;
+  color: var(--bone);
+  font-size: 19px;
+}
+
+.contact__btns {
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .contact__title {
+    font-size: clamp(54px, 15vw, 80px);
+  }
+
+  .contact p {
+    font-size: 16px;
+  }
+}

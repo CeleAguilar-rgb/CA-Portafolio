@@ -1,172 +1,343 @@
-export const projectsData = [
+import { images } from "./images.js";
+
+/*
+ * Proyectos. Los textos van en { es, en }; si falta `en` se usa `es` (ver i18n/text.js).
+ * demo: true → contenido de ejemplo; se puede quitar sin tocar nada más.
+ * work: true → caso de trabajo (sin enlace público; usa diagramas en vez de capturas).
+ * cats: recientes (todos) | fullstack | frontend | trabajo.
+ * ba: { before, after } → bloque "antes y después" en la página del proyecto.
+ * diag: "arch" | "flow" → diagrama SVG en lugar de captura.
+ */
+export const projects = [
   {
-    id: 1,
     slug: "miauchat",
+    cats: ["fullstack"],
+    year: 2025,
     title: "MiauChat",
-    role: {
-      es: "Fullstack Architect & Lead Developer",
-      en: "Fullstack Architect & Lead Developer",
-    },
+    product: { es: "Chat social y de productividad", en: "Social and productivity chat" },
+    role: { es: "Fullstack architect y lead developer", en: "Fullstack architect & lead developer" },
     focus: {
-      es: "Arquitectura E2E, sincronización de datos, videollamadas P2P",
-      en: "E2E architecture, data synchronization, P2P video calls",
+      es: "Arquitectura E2E, sincronización de datos y videollamadas P2P",
+      en: "E2E architecture, data synchronization and P2P video calls",
     },
-    year: "2025",
-    description: {
+    desc: {
       es: "Ecosistema de comunicación social y productividad con identidad visual felina que integra mensajería instantánea, videollamadas y herramientas de colaboración grupal.",
-      en: "Social communication and productivity ecosystem with a feline visual identity that integrates instant messaging, video calls, and group collaboration tools.",
+      en: "Social communication and productivity ecosystem with a feline visual identity that integrates instant messaging, video calls and group collaboration tools.",
     },
-    tech: ["React", "Socket.io", "WebRTC", "Node.js", "Express", "Firebase"],
     challenge: {
-      es: "Liderar la arquitectura integral (E2E) de forma autónoma, sincronizando flujos de datos complejos entre mensajería instantánea, señalización P2P para videollamadas y gestión de tareas sin supervisión.",
-      en: "Leading the end-to-end (E2E) architecture autonomously, synchronizing complex data flows between instant messaging, P2P signaling for video calls, and task management without supervision.",
+      es: "Liderar la arquitectura de punta a punta de forma autónoma, sincronizando flujos de datos complejos entre mensajería instantánea, señalización P2P para videollamadas y gestión de tareas.",
+      en: "Leading the end-to-end architecture autonomously, synchronizing complex data flows between instant messaging, P2P signaling for video calls and task management.",
     },
     features: {
       es: [
         "Mensajería en tiempo real individual y grupal.",
-        "Videollamadas 1:1 mediante protocolo WebRTC.",
-        "Sistema 'Patiracha': Gamificación para desbloqueo de emojis.",
-        "Gestión de Tareas y envío de correos integrados.",
+        "Videollamadas 1:1 con WebRTC.",
+        "Sistema “Patiracha”: gamificación para desbloquear emojis.",
+        "Gestión de tareas y envío de correos integrados.",
       ],
       en: [
         "Individual and group real-time messaging.",
-        "1:1 video calls via WebRTC protocol.",
-        " 'Patiracha' System: Gamification for unlocking emojis.",
-        "Integrated Task Management and email services.",
+        "1:1 video calls with WebRTC.",
+        "“Patiracha” system: gamification to unlock emojis.",
+        "Integrated task management and email.",
       ],
     },
-    media: [
-      { type: "image", url: "/assets/projects/Miauchat/MiauChat.png" },
-      { type: "image", url: "/assets/projects/Miauchat/Chat.png" },
-    ],
+    tech: ["React", "Socket.io", "WebRTC", "Node.js", "Express", "Firebase"],
     link: "https://miauchat2-0.vercel.app",
     repo: "https://github.com/MadMax2808/miauchat2.0",
+    imgs: [images.miauchat1, images.miauchat2],
+    cover: { es: "Chat en tiempo real con videollamadas", en: "Real-time chat with video calls" },
   },
-
   {
-    id: 2,
     slug: "expo-lmad",
+    cats: ["frontend"],
+    year: 2026,
     title: "EXPO LMAD",
-    role: {
-      es: "Desarrolladora Frontend",
-      en: "Frontend Developer",
-    },
+    product: { es: "Plataforma institucional de eventos", en: "Institutional event platform" },
+    role: { es: "Desarrolladora frontend", en: "Frontend developer" },
     focus: {
-      es: "Maquetación responsive, interfaces administrativas, sistemas de navegación",
-      en: "Responsive layout, administrative interfaces, navigation systems",
+      es: "Maquetación responsive, interfaces administrativas y navegación",
+      en: "Responsive layout, admin interfaces and navigation",
     },
-    year: "2026",
-    description: {
-      es: "Plataforma integral desarrollada para la Facultad de Ciencias Físico Matemáticas de la UANL, enfocada en la administración, visualización y gestión de proyectos estudiantiles, asistencia y staff durante el evento EXPO LMAD.",
-      en: "Comprehensive platform developed for the Faculty of Physics and Mathematics at UANL, focused on the administration, visualization, and management of student projects, attendance, and staff during the EXPO LMAD event.",
+    desc: {
+      es: "Plataforma desarrollada para la Facultad de Ciencias Físico Matemáticas de la UANL para administrar, visualizar y gestionar los proyectos estudiantiles, la asistencia y el staff de EXPO LMAD.",
+      en: "Platform built for the Faculty of Physics and Mathematics at UANL to manage and showcase student projects, attendance and staff during EXPO LMAD.",
+    },
+    challenge: {
+      es: "Replicar con alta precisión diseños complejos de Figma solo con CSS, garantizar una experiencia responsive en todos los dispositivos y coordinar el trabajo con Git en un equipo multidisciplinario.",
+      en: "Replicating complex Figma designs precisely with plain CSS, ensuring a fully responsive experience on every device and coordinating work through Git in a multidisciplinary team.",
+    },
+    features: {
+      es: [
+        "Sistema de roles: maestros, estudiantes, admin, super admin y staff.",
+        "Dashboards dinámicos para gestionar, editar y aprobar proyectos.",
+        "Sidebar reutilizable y navegación optimizada para paneles.",
+        "Registro de asistencia con códigos QR para conferencias y empresas.",
+      ],
+      en: [
+        "Role system: teachers, students, admin, super admin and staff.",
+        "Dynamic dashboards to manage, edit and approve projects.",
+        "Reusable sidebar and navigation optimized for admin panels.",
+        "QR attendance tracking for talks and companies.",
+      ],
     },
     tech: ["HTML", "CSS", "JavaScript", "Laravel", "GitHub", "Figma"],
-    challenge: {
-      es: "Replicar con alta precisión diseños complejos de Figma utilizando únicamente CSS puro, garantizando una experiencia totalmente responsive en múltiples dispositivos y coordinando el flujo de trabajo mediante control de versiones (Git) en un equipo multidisciplinario.",
-      en: "Replicating complex Figma designs with high precision using only pure CSS, ensuring a fully responsive experience across multiple devices, and coordinating workflow via version control (Git) within a multidisciplinary team.",
-    },
-    features: {
-      es: [
-        "Sistema de roles avanzado (Maestros, Estudiantes, Admin, Super Admin, Staff).",
-        "Dashboards dinámicos para gestión, edición y aprobación de proyectos.",
-        "Sidebar reutilizable y navegación optimizada para paneles administrativos.",
-        "Registro de asistencia mediante códigos QR para conferencias y empresas.",
-      ],
-      en: [
-        "Advanced role-based access control (Teachers, Students, Admin, Super Admin, Staff).",
-        "Dynamic dashboards for project management, editing, and approval.",
-        "Reusable sidebar and optimized navigation for administrative panels.",
-        "QR code attendance tracking for conferences and companies.",
-      ],
-    },
-    media: [{ type: "image", url: "/assets/projects/ExpoLMAD/Lmad1.png" }],
     link: "https://lmad.fcfm.uanl.mx/expo",
     repo: "",
+    imgs: [images.expo1],
+    cover: { es: "La plataforma del evento de la FCFM", en: "The FCFM event platform" },
   },
-
   {
-    id: 3,
     slug: "pixplore",
+    cats: ["fullstack"],
+    year: 2025,
     title: "Pixplore",
-    role: {
-      es: "Desarrolladora Fullstack (API & Backend Logic)",
-      en: "Fullstack Developer (API & Backend Logic)",
-    },
+    product: { es: "Red social de descubrimiento visual", en: "Visual discovery social network" },
+    role: { es: "Desarrolladora fullstack (API y backend)", en: "Fullstack developer (API & backend)" },
     focus: {
-      es: "Diseño de API, integración de ORM (Prisma), lógica de servidor",
-      en: "API design, ORM integration (Prisma), server-side logic",
+      es: "Diseño de API, integración de Prisma y lógica de servidor",
+      en: "API design, Prisma integration and server logic",
     },
-    year: "2025",
-    description: {
-      es: "Plataforma de descubrimiento visual tipo Pinterest. Mi rol principal fue el desarrollo de la API y la lógica de integración, utilizando Prisma como ORM para gestionar la base de datos y conectar eficazmente el backend con la interfaz en React.",
-      en: "Visual discovery platform similar to Pinterest. My primary role was API development and integration logic, using Prisma as an ORM to manage the database and effectively connect the backend to the React frontend.",
+    desc: {
+      es: "Plataforma de descubrimiento visual tipo Pinterest. Mi rol principal fue desarrollar la API y la lógica de integración, con Prisma como ORM para conectar la base de datos con la interfaz en React.",
+      en: "Pinterest-style visual discovery platform. My main role was building the API and integration logic, using Prisma as the ORM to connect the database with the React interface.",
     },
-    tech: ["React", "Node.js", "Prisma", "PostgreSQL/MySQL", "REST API"],
     challenge: {
-      es: "Arquitectar y desarrollar una API robusta para comunicar la base de datos (vía Prisma) con el frontend existente, gestionando estados complejos como likes, comentarios y colecciones de usuario de forma eficiente.",
-      en: "Architecting and developing a robust API to communicate the database (via Prisma) with the existing frontend, managing complex states like likes, comments, and user collections efficiently.",
+      es: "Construir una API robusta que comunicara la base de datos con el frontend existente, gestionando de forma eficiente estados como likes, comentarios y colecciones de cada usuario.",
+      en: "Building a robust API between the database and the existing frontend, efficiently handling state such as likes, comments and each user's collections.",
     },
     features: {
       es: [
-        "Desarrollo de endpoints REST para la interacción de datos.",
-        "Implementación de Prisma para consultas optimizadas a la base de datos.",
-        "Sistema de autenticación y perfiles de usuario.",
-        "Gestión de interacciones sociales (likes, comentarios, guardados) desde el servidor.",
+        "Endpoints REST para la interacción de datos.",
+        "Consultas optimizadas a la base de datos con Prisma.",
+        "Autenticación y perfiles de usuario.",
+        "Likes, comentarios y guardados gestionados desde el servidor.",
       ],
       en: [
-        "REST endpoint development for data interaction.",
-        "Prisma implementation for optimized database queries.",
-        "User authentication and profile management.",
-        "Server-side management of social interactions (likes, comments, saves).",
+        "REST endpoints for data interaction.",
+        "Optimized database queries with Prisma.",
+        "Authentication and user profiles.",
+        "Likes, comments and saves handled on the server.",
       ],
     },
-    media: [
-      {
-        type: "image",
-        url: "/assets/projects/Pixplore/Px1.png",
-      },
-    ],
+    tech: ["React", "Node.js", "Prisma", "MySQL", "PostgreSQL"],
     link: "",
     repo: "https://github.com/WikkArt/PIA_PW2",
+    imgs: [images.pixplore1],
+    cover: { es: "Una API para descubrir imágenes", en: "An API for discovering images" },
   },
 
- /* {
-    id: 4,
-    title: "Komorebi",
-    role: {
-      es: "Desarrolladora Fullstack",
-      en: "Fullstack Developer",
+  // ---------- Contenido de ejemplo (demo) ----------
+  {
+    slug: "bot-marketing",
+    demo: true,
+    work: true,
+    diag: "arch",
+    cats: ["trabajo"],
+    year: 2026,
+    title: "Bot de marketing",
+    product: { es: "Bot de IA para marketing" },
+    role: { es: "Desarrolladora · arquitectura" },
+    focus: { es: "Arquitectura modular, reutilización y escalabilidad" },
+    desc: {
+      es: "Reestructuración de un bot de marketing para convertir su arquitectura en una base reutilizable para los siguientes bots de la empresa.",
     },
-    focus: {
-      es: "Álbum digital privado, gestión de contenido multimedia, autenticación segura",
-      en: "Private digital album, multimedia content management, secure authentication",
-    },
-    year: "2026",
-    description: {
-      es: "Espacio digital privado diseñado como un álbum de recuerdos compartido, que permite la visualización de imágenes, la creación de cartas personalizadas y la reproducción de música, manteniendo la privacidad mediante un sistema de autenticación restringido.",
-      en: "Private digital space designed as a shared memory album, allowing for image viewing, personalized letter creation, and music playback, maintaining privacy through a restricted authentication system.",
-    },
-    tech: ["React", "Firebase (Auth, Storage, Firestore)", "CSS"],
     challenge: {
-      es: "Implementar un sistema de autenticación privada para restringir el acceso exclusivo a los administradores del álbum, gestionando simultáneamente la carga y visualización segura de archivos multimedia en tiempo real.",
-      en: "Implementing a private authentication system to restrict exclusive access to the album administrators, while managing the secure upload and real-time visualization of multimedia files.",
+      es: "Generalizar la arquitectura sin rehacer el bot desde cero y sin romper lo que ya funcionaba en producción.",
     },
     features: {
       es: [
-        "Sistema de autenticación privada exclusivo para usuarios autorizados.",
-        "Álbum de imágenes interactivo.",
-        "Módulo de creación y almacenamiento de cartas digitales.",
-        "Reproductor de música integrado para una experiencia inmersiva.",
-      ],
-      en: [
-        "Private authentication system exclusive to authorized users.",
-        "Interactive image album.",
-        "Digital letter creation and storage module.",
-        "Integrated music player for an immersive experience.",
+        "Núcleo compartido separado de la lógica de cada bot.",
+        "Configuración por bot en lugar de código duplicado.",
+        "Integraciones desacopladas para sumar nuevos canales.",
+        "Guía para que el equipo cree bots nuevos sobre la misma base.",
       ],
     },
-    media: [{ type: "image", url: "/assets/projects/Komorebi/Kb1.png" }],
+    tech: ["Node.js", "Express", "Git", "GitHub"],
     link: "",
-    repo: "https://github.com/CeleAguilar-rgb/Komorebi",
-  },*/
+    repo: "",
+    imgs: [],
+  },
+  {
+    slug: "reportes",
+    demo: true,
+    work: true,
+    diag: "flow",
+    cats: ["trabajo"],
+    year: 2025,
+    title: "Panel de reportes",
+    product: { es: "Herramienta interna" },
+    role: { es: "Desarrolladora fullstack" },
+    focus: { es: "Automatización de datos y visualización" },
+    desc: {
+      es: "Herramienta interna que junta datos de varias fuentes y los muestra en un panel para el equipo, sin armar reportes a mano.",
+    },
+    challenge: {
+      es: "Unificar datos que vivían en lugares distintos y dejar un flujo que corra solo, sin depender de que alguien arme el reporte cada semana.",
+    },
+    features: {
+      es: [
+        "Conexión con varias fuentes de datos.",
+        "Actualización automática programada.",
+        "Panel con filtros por periodo y área.",
+        "Exportación para compartir con otros equipos.",
+      ],
+    },
+    tech: ["Laravel", "MySQL", "JavaScript"],
+    link: "",
+    repo: "",
+    imgs: [],
+  },
+  {
+    slug: "portal-escolar",
+    demo: true,
+    cats: ["frontend"],
+    year: 2025,
+    title: "Portal escolar",
+    product: { es: "Rediseño de sitio institucional" },
+    role: { es: "Diseño UI y frontend" },
+    focus: { es: "Arquitectura de información, accesibilidad y diseño responsive" },
+    desc: {
+      es: "Rediseño de un portal escolar saturado de avisos y enlaces, para que alumnos y docentes encuentren trámites y horarios en pocos clics.",
+    },
+    challenge: {
+      es: "Ordenar años de contenido acumulado sin perder información, y lograr que el sitio funcione bien en celular, donde entra la mayoría.",
+    },
+    features: {
+      es: [
+        "Menú reducido de 11 a 4 secciones.",
+        "Buscador de trámites con pasos claros.",
+        "Diseño responsive pensado primero para celular.",
+        "Contraste y tamaños revisados para accesibilidad.",
+      ],
+    },
+    tech: ["Figma", "HTML", "CSS", "JavaScript"],
+    link: "",
+    repo: "",
+    imgs: [images.rediseno1, images.rediseno2],
+    caps: { es: ["Inicio con accesos directos a lo más buscado", "Lista de trámites con acciones claras"] },
+    ba: { before: images.redisenoAntes, after: images.rediseno1 },
+  },
+  {
+    slug: "recetario",
+    demo: true,
+    cats: ["fullstack"],
+    year: 2025,
+    title: "Recetario",
+    product: { es: "App web de recetas" },
+    role: { es: "Desarrolladora fullstack" },
+    focus: { es: "CRUD, búsqueda y diseño de tarjetas" },
+    desc: { es: "App para guardar y buscar recetas propias, con porciones, tiempos y pasos ordenados." },
+    challenge: {
+      es: "Hacer que capturar una receta fuera tan rápido como anotarla en papel, y que buscar por ingrediente diera resultados útiles.",
+    },
+    features: {
+      es: [
+        "Alta y edición de recetas con fotos.",
+        "Búsqueda por nombre o ingrediente.",
+        "Ajuste automático de porciones.",
+        "Colecciones para organizar favoritas.",
+      ],
+    },
+    tech: ["React", "Node.js", "Express", "MySQL"],
+    link: "",
+    repo: "",
+    imgs: [images.recetario1, images.recetario2],
+    caps: { es: ["Listado de recetas en tarjetas", "Detalle con ingredientes y pasos"] },
+  },
+  {
+    slug: "cafe-nube",
+    demo: true,
+    cats: ["frontend"],
+    year: 2024,
+    title: "Café Nube",
+    product: { es: "Landing para cafetería" },
+    role: { es: "Diseño y maquetación" },
+    focus: { es: "Identidad visual, landing y menú responsive" },
+    desc: { es: "Landing para una cafetería de especialidad: portada, menú con precios y cómo llegar." },
+    challenge: {
+      es: "Transmitir el ambiente del lugar con pocos elementos y que el menú se leyera cómodo en celular.",
+    },
+    features: {
+      es: [
+        "Portada con la propuesta del café.",
+        "Menú en dos columnas que se apila en celular.",
+        "Sección de ubicación y horarios.",
+        "Carga rápida sin librerías pesadas.",
+      ],
+    },
+    tech: ["HTML", "CSS", "JavaScript", "Figma"],
+    link: "",
+    repo: "",
+    imgs: [images.cafeteria1, images.cafeteria2],
+    caps: { es: ["Portada", "Menú con precios"] },
+  },
+  {
+    slug: "inventario",
+    demo: true,
+    work: true,
+    cats: ["fullstack", "trabajo"],
+    year: 2024,
+    title: "Inventario",
+    product: { es: "Sistema de inventario" },
+    role: { es: "Desarrolladora fullstack" },
+    focus: { es: "Dashboard, roles y reportes" },
+    desc: {
+      es: "Sistema web para reemplazar una hoja de cálculo de inventario por un panel con entradas, salidas y alertas de stock.",
+    },
+    challenge: {
+      es: "Migrar datos de una hoja de cálculo desordenada sin perder historial, y que el equipo adoptara el sistema sin capacitación larga.",
+    },
+    features: {
+      es: [
+        "Resumen con indicadores del día.",
+        "Registro de entradas y salidas.",
+        "Alertas de stock bajo.",
+        "Exportación de reportes mensuales.",
+      ],
+    },
+    tech: ["Laravel", "MySQL", "JavaScript"],
+    link: "",
+    repo: "",
+    imgs: [images.inventario1],
+    caps: { es: ["Panel de resumen"] },
+    ba: { before: images.inventarioAntes, after: images.inventario1 },
+  },
+  // Komorebi: aún no listo. Imagen en assets/img/projects/komorebi-1.png (agregarla a images.js al activarlo).
+  // {
+  //   slug: "komorebi",
+  //   cats: ["fullstack"],
+  //   year: 2026,
+  //   title: "Komorebi",
+  //   product: { es: "Álbum digital privado", en: "Private digital album" },
+  //   role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
+  //   focus: {
+  //     es: "Álbum digital privado, gestión de contenido multimedia, autenticación segura",
+  //     en: "Private digital album, multimedia content management, secure authentication",
+  //   },
+  //   desc: {
+  //     es: "Espacio digital privado diseñado como un álbum de recuerdos compartido, que permite la visualización de imágenes, la creación de cartas personalizadas y la reproducción de música, manteniendo la privacidad mediante un sistema de autenticación restringido.",
+  //     en: "Private digital space designed as a shared memory album, allowing for image viewing, personalized letter creation, and music playback, maintaining privacy through a restricted authentication system.",
+  //   },
+  //   challenge: {
+  //     es: "Implementar un sistema de autenticación privada para restringir el acceso exclusivo a los administradores del álbum, gestionando simultáneamente la carga y visualización segura de archivos multimedia en tiempo real.",
+  //     en: "Implementing a private authentication system to restrict exclusive access to the album administrators, while managing the secure upload and real-time visualization of multimedia files.",
+  //   },
+  //   features: {
+  //     es: ["Sistema de autenticación privada exclusivo para usuarios autorizados.", "Álbum de imágenes interactivo.", "Módulo de creación y almacenamiento de cartas digitales.", "Reproductor de música integrado para una experiencia inmersiva."],
+  //     en: ["Private authentication system exclusive to authorized users.", "Interactive image album.", "Digital letter creation and storage module.", "Integrated music player for an immersive experience."],
+  //   },
+  //   tech: ["React", "Firebase", "CSS"],
+  //   link: "",
+  //   repo: "https://github.com/CeleAguilar-rgb/Komorebi",
+  //   imgs: [images.komorebi1],
+  // },
 ];
+
+export const projectBySlug = (slug) => projects.find((p) => p.slug === slug);
+
+// La mesa de luz y el índice van del más reciente al más antiguo (orden estable).
+export const projectsByYear = [...projects].sort((a, b) => b.year - a.year);
+
+// Los que aparecen en "En este número" de la portada.
+export const coverProjects = projects.filter((p) => p.cover);

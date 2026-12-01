@@ -1,0 +1,79 @@
+@media (pointer: fine) {
+  body.paw-on,
+  body.paw-on * {
+    cursor: none !important;
+  }
+}
+
+.paw {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  display: none;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  color: var(--leather);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    color 0.3s,
+    opacity 0.3s;
+}
+
+body.paw-on .paw {
+  display: block;
+}
+
+.paw svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.paw.is-ink {
+  color: var(--paper);
+}
+
+.paw.is-hover svg {
+  transform: scale(1.55) rotate(-14deg);
+}
+
+.paw.is-down svg {
+  transform: scale(0.75);
+}
+
+.paw-print {
+  position: fixed;
+  z-index: calc(var(--z-cursor) - 1);
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  color: var(--caramel);
+  pointer-events: none;
+  animation: paw-fade 0.8s ease-out forwards;
+}
+
+.paw-print--big {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+}
+
+.paw-print svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes paw-fade {
+  from {
+    opacity: 1;
+    transform: rotate(var(--r)) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: rotate(var(--r)) scale(0.6);
+  }
+}

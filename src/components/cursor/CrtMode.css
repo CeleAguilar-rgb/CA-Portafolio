@@ -1,0 +1,13 @@
+.crt-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-crt);
+  display: none;
+  background: #ffb000;
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+
+html.crt .crt-layer {
+  display: block;
+}

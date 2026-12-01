@@ -1,0 +1,172 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: start;
+}
+
+.polaroid {
+  position: relative;
+  max-width: 420px;
+  margin: 0;
+  padding: 14px 14px 62px;
+  background: var(--sheet);
+  box-shadow: 0 34px 60px -25px rgba(0, 0, 0, 0.75);
+  rotate: -3deg;
+  transition: rotate 0.5s var(--ease-out), scale 0.5s var(--ease-out);
+}
+
+.polaroid:hover {
+  rotate: 0deg;
+  scale: 1.02;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: sepia(0.28) contrast(1.05);
+}
+
+.polaroid figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-style: italic;
+  text-align: center;
+}
+
+.tape {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  z-index: 1;
+  width: 120px;
+  height: 32px;
+  margin-left: -60px;
+  background: rgba(226, 214, 195, 0.8);
+  rotate: 4deg;
+}
+
+.about__big {
+  margin: 0 0 30px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.about__big > span {
+  display: block;
+}
+
+.about__bio {
+  max-width: 56ch;
+  margin: 0 0 40px;
+  color: var(--bone);
+  font-size: 18px;
+}
+
+.about__exp {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__exp li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 24px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(166, 143, 118, 0.4);
+}
+
+.about__exp time {
+  color: var(--caramel);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.about__exp b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.about__exp span {
+  color: var(--bone);
+  font-size: 15.5px;
+}
+
+@media (max-width: 860px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .polaroid {
+    margin: 0 auto;
+  }
+
+  .about__exp li {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding-top: 86px;
+  }
+
+  .about__grid {
+    gap: 22px;
+  }
+
+  .polaroid {
+    max-width: 190px;
+    margin: 0 0 0 6px;
+    padding: 8px 8px 36px;
+    rotate: -4deg;
+  }
+
+  .polaroid figcaption {
+    bottom: 9px;
+    font-size: 15px;
+  }
+
+  .tape {
+    top: -11px;
+    width: 80px;
+    height: 24px;
+    margin-left: -40px;
+  }
+
+  .about__big {
+    margin-bottom: 16px;
+    font-size: 25px;
+  }
+
+  .about__bio {
+    margin-bottom: 20px;
+    font-size: 15.5px;
+  }
+
+  .about__exp li {
+    gap: 2px;
+    padding: 12px 0;
+  }
+
+  .about__exp b {
+    font-size: 17px;
+  }
+
+  .about__exp span {
+    font-size: 14px;
+  }
+}

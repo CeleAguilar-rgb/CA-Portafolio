@@ -1,5 +1,5 @@
 import { useContext, useLayoutEffect, useRef } from "react";
-import { SceneEngineContext } from "./context.js";
+import { SceneEngineContext, SceneIdContext } from "./context.js";
 
 /**
  * Escena a pantalla completa dentro de <SceneEngineProvider>.
@@ -26,7 +26,7 @@ export default function Scene({ id, fx, tone = "paper", className = "", label, c
       aria-label={label}
     >
       <div ref={innerRef} className="scene__inner">
-        {children}
+        <SceneIdContext.Provider value={id}>{children}</SceneIdContext.Provider>
       </div>
     </section>
   );

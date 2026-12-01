@@ -81,6 +81,43 @@ input:focus-visible,
   margin: 0 auto;
 }
 
+/* Escena/sección con su aire estándar. */
+.section {
+  padding: clamp(100px, 14vh, 150px) var(--gutter) clamp(70px, 10vh, 120px);
+}
+
+/* Titular de sección (h2 grande). */
+.sh {
+  margin-bottom: 14px;
+  font-size: clamp(44px, 6.5vw, 92px);
+  font-weight: 500;
+}
+
+.ssub {
+  max-width: 52ch;
+  margin: 0 0 48px;
+  font-size: 19px;
+}
+
+[data-tone="ink"] .ssub {
+  color: var(--bone);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 80px;
+  }
+
+  .sh {
+    font-size: 44px;
+  }
+
+  .ssub {
+    margin-bottom: 26px;
+    font-size: 16px;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

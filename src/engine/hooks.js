@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useRef, useSyncExternalStore } from "react";
-import { SceneEngineContext } from "./context.js";
+import { SceneEngineContext, SceneIdContext } from "./context.js";
 
 function useEngine() {
   const engine = useContext(SceneEngineContext);
@@ -27,14 +27,20 @@ export function useSceneIds() {
   return useSyncExternalStore(engine.subscribe, engine.getSceneIds);
 }
 
-/** true desde que la escena entra lo suficiente (una sola vez). Úsalo para disparar reveals. */
+/**
+ * true desde que la escena entra lo suficiente (una sola vez). Úsalo para disparar reveals.
+ * Sin id, usa la escena que contiene al componente.
+ */
 export function useSceneRevealed(id) {
   const engine = useEngine();
-  return useSyncExternalStore(engine.subscribe, () => engine.isRevealed(id));
+  const ownId = useContext(SceneIdContext);
+  const target = id ?? ownId;
+  return useSyncExternalStore(engine.subscribe, () => engine.isRevealed(target));
 }
 
 /**
- * Callback por frame ({ y, w, h, scenes }) para efectos atados al scroll.
+ * Callback por frame ({ y, w, h, scenes, reduced }) para efectos atados al scroll.
+ * `scenes` va en orden y cada una trae { id, start, inEnd, end }.
  * Debe escribir al DOM directamente; nunca llamar setState aquí.
  */
 export function useSceneFrame(callback) {

@@ -1,0 +1,49 @@
+.masthead {
+  margin: 18px 0 6px;
+  font-size: clamp(54px, 10.4vw, 150px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* Entrada de cada palabra al cargar. */
+.masthead .wd {
+  opacity: 0;
+  transform: translateY(0.4em) rotate(2deg);
+  animation: masthead-up 1s var(--ease-out) forwards;
+  animation-delay: calc(var(--w) * 140ms + 0.15s);
+}
+
+.masthead .mc {
+  display: inline-block;
+  will-change: transform;
+}
+
+@keyframes masthead-up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    margin: 14px 0 12px;
+    font-size: clamp(66px, 23vw, 120px);
+    line-height: 0.86;
+    white-space: normal;
+  }
+
+  .masthead .wd {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead .wd {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
