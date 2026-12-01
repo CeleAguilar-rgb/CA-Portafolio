@@ -51,7 +51,7 @@ export const projects = [
   {
     slug: "expo-lmad",
     cats: ["frontend"],
-    year: 2026,
+    year: 2025,
     title: "EXPO LMAD",
     product: { es: "Plataforma institucional de eventos", en: "Institutional event platform" },
     role: { es: "Desarrolladora frontend", en: "Frontend developer" },
@@ -108,23 +108,142 @@ export const projects = [
     },
     features: {
       es: [
-        "Endpoints REST para la interacción de datos.",
-        "Consultas optimizadas a la base de datos con Prisma.",
-        "Autenticación y perfiles de usuario.",
-        "Likes, comentarios y guardados gestionados desde el servidor.",
+        "Endpoints REST para publicaciones, categorías, comentarios, favoritos, listas y puntuaciones.",
+        "Autenticación con contraseñas cifradas (bcrypt) y perfiles de usuario.",
+        "Subida de imágenes y panel de administración.",
+        "Historial de búsqueda y colecciones guardadas por usuario.",
       ],
       en: [
-        "REST endpoints for data interaction.",
-        "Optimized database queries with Prisma.",
-        "Authentication and user profiles.",
-        "Likes, comments and saves handled on the server.",
+        "REST endpoints for posts, categories, comments, favorites, lists and ratings.",
+        "Authentication with hashed passwords (bcrypt) and user profiles.",
+        "Image uploads and an admin panel.",
+        "Search history and per-user saved collections.",
       ],
     },
-    tech: ["React", "Node.js", "Prisma", "MySQL", "PostgreSQL"],
+    tech: ["React", "Node.js", "Express", "Prisma", "SQLite"],
     link: "",
     repo: "https://github.com/WikkArt/PIA_PW2",
     imgs: [images.pixplore1],
     cover: { es: "Una API para descubrir imágenes", en: "An API for discovering images" },
+  },
+
+  {
+    slug: "vinculapsi",
+    cats: ["fullstack", "trabajo"],
+    year: 2026,
+    title: "VinculaPSI",
+    product: { es: "Plataforma para encontrar psicólogo", en: "Platform for finding a psychologist" },
+    role: { es: "Desarrolladora web (mantenimiento y mejoras)", en: "Web developer (maintenance and improvements)" },
+    focus: {
+      es: "Mantenimiento y evolución de una plataforma en producción",
+      en: "Maintaining and evolving a platform in production",
+    },
+    desc: {
+      es: "Plataforma que conecta a pacientes con psicólogos con cédula verificada en México: una encuesta breve, perfiles que se exploran deslizando, comparación de favoritos y agenda con disponibilidad real.",
+      en: "Platform that connects patients with psychologists with verified credentials in Mexico: a short survey, profiles you browse by swiping, side-by-side favorites and booking with real availability.",
+    },
+    challenge: {
+      es: "Mantener una plataforma en producción, con pacientes y psicólogos reales, y sumarle mejoras sin romper lo que ya funciona.",
+      en: "Maintaining a production platform with real patients and psychologists, and adding improvements without breaking what already works.",
+    },
+    features: {
+      es: [
+        "Encuesta de preferencias de 6 preguntas para orientar la búsqueda.",
+        "Perfiles que se exploran deslizando y comparación de hasta 3 favoritos.",
+        "Precio, duración y modalidad visibles antes de agendar.",
+        "Verificación manual de identidad, título y cédula de cada psicólogo.",
+      ],
+      en: [
+        "A 6-question preferences survey to guide the search.",
+        "Profiles you browse by swiping, and side-by-side comparison of up to 3 favorites.",
+        "Price, duration and format shown before booking.",
+        "Manual verification of each psychologist's identity, degree and license.",
+      ],
+    },
+    tech: ["React", "Vite", "Supabase", "TanStack Query", "Stripe", "n8n"],
+    link: "https://www.vinculapsi.com",
+    repo: "",
+    imgs: [images.vinculapsi1, images.vinculapsi2],
+    cover: { es: "Plataforma para encontrar psicólogo", en: "A platform for finding a psychologist" },
+  },
+  {
+    slug: "kairo",
+    cats: ["fullstack"],
+    year: 2026,
+    title: "Kairo",
+    product: { es: "Dashboard personal", en: "Personal dashboard" },
+    role: { es: "Creadora y desarrolladora fullstack", en: "Creator & fullstack developer" },
+    focus: {
+      es: "Arquitectura de monorepo, seguridad de datos personales y módulos activables",
+      en: "Monorepo architecture, personal data security and switchable modules",
+    },
+    desc: {
+      es: "Dashboard personal para organizar la vida en un solo lugar: tareas, agenda, recordatorios, rutina diaria, finanzas, escuela, proyectos con Scrum, escritos y enfoque. Cada persona elige qué módulos activar.",
+      en: "Personal dashboard to organize life in one place: tasks, calendar, reminders, daily routine, finances, school, Scrum projects, writing and focus. Each person chooses which modules to turn on.",
+    },
+    challenge: {
+      es: "Construir un producto con información privada y sensible (finanzas, diario, escritos) en el que la seguridad no es opcional: solo la API toca la base de datos y cada consulta se filtra por el usuario verificado.",
+      en: "Building a product with private, sensitive information (finances, journal, writing) where security is not optional: only the API touches the database and every query is filtered by the verified user.",
+    },
+    features: {
+      es: [
+        "Módulos activables por usuario: tareas, proyectos con Scrum, agenda, finanzas, escritos y enfoque.",
+        "Búsqueda global (Ctrl+K), captura rápida, papelera y avisos programados.",
+        "Doce temas de color y modo oscuro.",
+        "Frontend y API separados, con esquemas compartidos para validar cada entrada.",
+        "Versión de teléfono con la colaboración de Miguel Ángel Flores en el UI/UX responsivo.",
+      ],
+      en: [
+        "Per-user switchable modules: tasks, Scrum projects, calendar, finances, writing and focus.",
+        "Global search (Ctrl+K), quick capture, trash and scheduled reminders.",
+        "Twelve color themes and dark mode.",
+        "Separate frontend and API, with shared schemas to validate every input.",
+        "Phone version built with Miguel Ángel Flores's help on the responsive UI/UX.",
+      ],
+    },
+    tech: ["Next.js", "TypeScript", "NestJS", "Supabase"],
+    link: "",
+    repo: "",
+    imgs: [images.kairo1, images.kairo2],
+    cover: { es: "Dashboard personal con módulos", en: "A personal dashboard with modules" },
+  },
+  {
+    slug: "komorebi",
+    cats: ["fullstack"],
+    year: 2026,
+    title: "Komorebi",
+    product: { es: "Álbum digital privado", en: "Private digital album" },
+    role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
+    focus: {
+      es: "Álbum digital privado, contenido multimedia y autenticación restringida",
+      en: "Private digital album, multimedia content and restricted authentication",
+    },
+    desc: {
+      es: "Espacio digital privado pensado como un álbum de recuerdos compartido: permite ver imágenes, escribir cartas personalizadas y reproducir música, con acceso restringido por autenticación.",
+      en: "Private digital space designed as a shared memory album: it lets you view images, write personalized letters and play music, with access restricted through authentication.",
+    },
+    challenge: {
+      es: "Restringir el acceso a las personas autorizadas y, a la vez, cargar y mostrar de forma segura el contenido multimedia del álbum.",
+      en: "Restricting access to authorized people while securely loading and displaying the album's multimedia content.",
+    },
+    features: {
+      es: [
+        "Acceso privado exclusivo para usuarios autorizados.",
+        "Álbum de imágenes y línea del tiempo de recuerdos.",
+        "Cartas digitales que se crean y se guardan.",
+        "Reproductor de música integrado.",
+      ],
+      en: [
+        "Private access exclusive to authorized users.",
+        "Image album and memory timeline.",
+        "Digital letters you can write and save.",
+        "Integrated music player.",
+      ],
+    },
+    tech: ["React", "Firebase", "CSS"],
+    link: "",
+    repo: "https://github.com/CeleAguilar-rgb/Komorebi",
+    imgs: [images.komorebi1],
   },
 
   // ---------- Contenido de ejemplo (demo) ----------
@@ -166,227 +285,6 @@ export const projects = [
     repo: "",
     imgs: [],
   },
-  {
-    slug: "reportes",
-    demo: true,
-    work: true,
-    diag: "flow",
-    cats: ["trabajo"],
-    year: 2025,
-    title: "Panel de reportes",
-    product: { es: "Herramienta interna", en: "Internal tool" },
-    role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
-    focus: { es: "Automatización de datos y visualización", en: "Data automation and visualization" },
-    desc: {
-      es: "Herramienta interna que junta datos de varias fuentes y los muestra en un panel para el equipo, sin armar reportes a mano.",
-      en: "Internal tool that gathers data from several sources and shows it on a dashboard for the team, with no hand-built reports.",
-    },
-    challenge: {
-      es: "Unificar datos que vivían en lugares distintos y dejar un flujo que corra solo, sin depender de que alguien arme el reporte cada semana.",
-      en: "Unifying data that lived in different places and leaving a flow that runs on its own, without someone building the report every week.",
-    },
-    features: {
-      es: [
-        "Conexión con varias fuentes de datos.",
-        "Actualización automática programada.",
-        "Panel con filtros por periodo y área.",
-        "Exportación para compartir con otros equipos.",
-      ],
-      en: [
-        "Connects to several data sources.",
-        "Scheduled automatic updates.",
-        "Dashboard with filters by period and area.",
-        "Export to share with other teams.",
-      ],
-    },
-    tech: ["Laravel", "MySQL", "JavaScript"],
-    link: "",
-    repo: "",
-    imgs: [],
-  },
-  {
-    slug: "portal-escolar",
-    demo: true,
-    cats: ["frontend"],
-    year: 2025,
-    title: "Portal escolar",
-    product: { es: "Rediseño de sitio institucional", en: "Institutional site redesign" },
-    role: { es: "Diseño UI y frontend", en: "UI design and frontend" },
-    focus: { es: "Arquitectura de información, accesibilidad y diseño responsive", en: "Information architecture, accessibility and responsive design" },
-    desc: {
-      es: "Rediseño de un portal escolar saturado de avisos y enlaces, para que alumnos y docentes encuentren trámites y horarios en pocos clics.",
-      en: "Redesign of a school portal overloaded with notices and links, so students and teachers find procedures and schedules in a few clicks.",
-    },
-    challenge: {
-      es: "Ordenar años de contenido acumulado sin perder información, y lograr que el sitio funcione bien en celular, donde entra la mayoría.",
-      en: "Organizing years of accumulated content without losing information, and making the site work well on phones, where most people visit.",
-    },
-    features: {
-      es: [
-        "Menú reducido de 11 a 4 secciones.",
-        "Buscador de trámites con pasos claros.",
-        "Diseño responsive pensado primero para celular.",
-        "Contraste y tamaños revisados para accesibilidad.",
-      ],
-      en: [
-        "Menu cut from 11 to 4 sections.",
-        "Procedure finder with clear steps.",
-        "Mobile-first responsive design.",
-        "Contrast and sizes reviewed for accessibility.",
-      ],
-    },
-    tech: ["Figma", "HTML", "CSS", "JavaScript"],
-    link: "",
-    repo: "",
-    imgs: [images.rediseno1, images.rediseno2],
-    caps: {
-      es: ["Inicio con accesos directos a lo más buscado", "Lista de trámites con acciones claras"],
-      en: ["Home with shortcuts to the most searched items", "Procedure list with clear actions"],
-    },
-    ba: { before: images.redisenoAntes, after: images.rediseno1 },
-  },
-  {
-    slug: "recetario",
-    demo: true,
-    cats: ["fullstack"],
-    year: 2025,
-    title: "Recetario",
-    product: { es: "App web de recetas", en: "Recipe web app" },
-    role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
-    focus: { es: "CRUD, búsqueda y diseño de tarjetas", en: "CRUD, search and card design" },
-    desc: {
-      es: "App para guardar y buscar recetas propias, con porciones, tiempos y pasos ordenados.",
-      en: "App to save and search your own recipes, with servings, times and ordered steps.",
-    },
-    challenge: {
-      es: "Hacer que capturar una receta fuera tan rápido como anotarla en papel, y que buscar por ingrediente diera resultados útiles.",
-      en: "Making entering a recipe as fast as jotting it on paper, and making ingredient search return useful results.",
-    },
-    features: {
-      es: [
-        "Alta y edición de recetas con fotos.",
-        "Búsqueda por nombre o ingrediente.",
-        "Ajuste automático de porciones.",
-        "Colecciones para organizar favoritas.",
-      ],
-      en: [
-        "Add and edit recipes with photos.",
-        "Search by name or ingredient.",
-        "Automatic serving adjustment.",
-        "Collections to organize favorites.",
-      ],
-    },
-    tech: ["React", "Node.js", "Express", "MySQL"],
-    link: "",
-    repo: "",
-    imgs: [images.recetario1, images.recetario2],
-    caps: { es: ["Listado de recetas en tarjetas", "Detalle con ingredientes y pasos"], en: ["Recipe list as cards", "Detail with ingredients and steps"] },
-  },
-  {
-    slug: "cafe-nube",
-    demo: true,
-    cats: ["frontend"],
-    year: 2024,
-    title: "Café Nube",
-    product: { es: "Landing para cafetería", en: "Coffee shop landing page" },
-    role: { es: "Diseño y maquetación", en: "Design and layout" },
-    focus: { es: "Identidad visual, landing y menú responsive", en: "Visual identity, landing page and responsive menu" },
-    desc: {
-      es: "Landing para una cafetería de especialidad: portada, menú con precios y cómo llegar.",
-      en: "Landing page for a specialty coffee shop: hero, priced menu and directions.",
-    },
-    challenge: {
-      es: "Transmitir el ambiente del lugar con pocos elementos y que el menú se leyera cómodo en celular.",
-      en: "Conveying the place's atmosphere with few elements and keeping the menu comfortable to read on a phone.",
-    },
-    features: {
-      es: [
-        "Portada con la propuesta del café.",
-        "Menú en dos columnas que se apila en celular.",
-        "Sección de ubicación y horarios.",
-        "Carga rápida sin librerías pesadas.",
-      ],
-      en: [
-        "Hero with the coffee shop's pitch.",
-        "Two-column menu that stacks on phones.",
-        "Location and opening hours section.",
-        "Fast loading with no heavy libraries.",
-      ],
-    },
-    tech: ["HTML", "CSS", "JavaScript", "Figma"],
-    link: "",
-    repo: "",
-    imgs: [images.cafeteria1, images.cafeteria2],
-    caps: { es: ["Portada", "Menú con precios"], en: ["Hero", "Priced menu"] },
-  },
-  {
-    slug: "inventario",
-    demo: true,
-    work: true,
-    cats: ["fullstack", "trabajo"],
-    year: 2024,
-    title: "Inventario",
-    product: { es: "Sistema de inventario", en: "Inventory system" },
-    role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
-    focus: { es: "Dashboard, roles y reportes", en: "Dashboard, roles and reports" },
-    desc: {
-      es: "Sistema web para reemplazar una hoja de cálculo de inventario por un panel con entradas, salidas y alertas de stock.",
-      en: "Web system replacing an inventory spreadsheet with a dashboard for stock in, stock out and low-stock alerts.",
-    },
-    challenge: {
-      es: "Migrar datos de una hoja de cálculo desordenada sin perder historial, y que el equipo adoptara el sistema sin capacitación larga.",
-      en: "Migrating data from a messy spreadsheet without losing history, and getting the team to adopt the system without long training.",
-    },
-    features: {
-      es: [
-        "Resumen con indicadores del día.",
-        "Registro de entradas y salidas.",
-        "Alertas de stock bajo.",
-        "Exportación de reportes mensuales.",
-      ],
-      en: [
-        "Daily indicators at a glance.",
-        "Stock in and stock out records.",
-        "Low-stock alerts.",
-        "Monthly report export.",
-      ],
-    },
-    tech: ["Laravel", "MySQL", "JavaScript"],
-    link: "",
-    repo: "",
-    imgs: [images.inventario1],
-    caps: { es: ["Panel de resumen"], en: ["Summary dashboard"] },
-    ba: { before: images.inventarioAntes, after: images.inventario1 },
-  },
-  // Komorebi: aún no listo. Imagen en assets/img/projects/komorebi-1.png (agregarla a images.js al activarlo).
-  // {
-  //   slug: "komorebi",
-  //   cats: ["fullstack"],
-  //   year: 2026,
-  //   title: "Komorebi",
-  //   product: { es: "Álbum digital privado", en: "Private digital album" },
-  //   role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
-  //   focus: {
-  //     es: "Álbum digital privado, gestión de contenido multimedia, autenticación segura",
-  //     en: "Private digital album, multimedia content management, secure authentication",
-  //   },
-  //   desc: {
-  //     es: "Espacio digital privado diseñado como un álbum de recuerdos compartido, que permite la visualización de imágenes, la creación de cartas personalizadas y la reproducción de música, manteniendo la privacidad mediante un sistema de autenticación restringido.",
-  //     en: "Private digital space designed as a shared memory album, allowing for image viewing, personalized letter creation, and music playback, maintaining privacy through a restricted authentication system.",
-  //   },
-  //   challenge: {
-  //     es: "Implementar un sistema de autenticación privada para restringir el acceso exclusivo a los administradores del álbum, gestionando simultáneamente la carga y visualización segura de archivos multimedia en tiempo real.",
-  //     en: "Implementing a private authentication system to restrict exclusive access to the album administrators, while managing the secure upload and real-time visualization of multimedia files.",
-  //   },
-  //   features: {
-  //     es: ["Sistema de autenticación privada exclusivo para usuarios autorizados.", "Álbum de imágenes interactivo.", "Módulo de creación y almacenamiento de cartas digitales.", "Reproductor de música integrado para una experiencia inmersiva."],
-  //     en: ["Private authentication system exclusive to authorized users.", "Interactive image album.", "Digital letter creation and storage module.", "Integrated music player for an immersive experience."],
-  //   },
-  //   tech: ["React", "Firebase", "CSS"],
-  //   link: "",
-  //   repo: "https://github.com/CeleAguilar-rgb/Komorebi",
-  //   imgs: [images.komorebi1],
-  // },
 ];
 
 export const projectBySlug = (slug) => projects.find((p) => p.slug === slug);
@@ -394,5 +292,6 @@ export const projectBySlug = (slug) => projects.find((p) => p.slug === slug);
 // La mesa de luz y el índice van del más reciente al más antiguo (orden estable).
 export const projectsByYear = [...projects].sort((a, b) => b.year - a.year);
 
-// Los que aparecen en "En este número" de la portada.
-export const coverProjects = projects.filter((p) => p.cover);
+// Los que aparecen en "En este número" de la portada, en este orden (necesitan el campo `cover`).
+const coverOrder = ["kairo", "vinculapsi", "expo-lmad", "miauchat"];
+export const coverProjects = coverOrder.map(projectBySlug).filter((p) => p?.cover);

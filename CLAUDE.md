@@ -71,8 +71,8 @@ Estilos: CSS plano co-localizado (`Componente.css` junto al `.jsx`) + tokens glo
 - `useT()` para textos de interfaz (`i18n/es.js`, `i18n/en.js`). El contenido vive en `data/` con campos `{ es, en }`.
 
 ### Contenido
-- Reales (base: `src/data/projects.js` actual): **MiauChat, EXPO LMAD, Pixplore**.
-- Dummy, marcado con `demo: true` para retirarlo fácil: experiencia "Empresa Ejemplo", Bot de marketing, Panel de reportes, Portal escolar, Recetario, Café Nube, Inventario, y sus imágenes (las del artefacto). Los casos de trabajo sin capturas usan diagramas SVG (`diag: 'arch' | 'flow'`).
+- Reales (`src/data/projects.js`): **MiauChat, EXPO LMAD, Pixplore, VinculaPSI, Kairo, Komorebi** (capturas de VinculaPSI y Kairo tomadas con Playwright; las de Kairo son del modo demo).
+- Dummy, marcado con `demo: true` para retirarlo fácil: Bot de marketing (a la espera de su contexto real). Extras ya usa fotos reales (`src/assets/img/extras/`). Los videos de stop motion van como fragmentos de ~6 s sin audio (`src/assets/video/`, ~60-250 KB cada uno; 4 clips: Loneliness, Creepy Christmas, dodgeball y rig facial) con `components/ui/ClipPlayer.jsx`: no cargan ni reproducen hasta que se toca el botón. No subir los videos completos. Ya se quitaron los demás ejemplos y sus imágenes. Los casos de trabajo sin capturas usan diagramas SVG (`diag: 'arch' | 'flow'`).
 - Proyecto: `slug, cat[], work, year, prod, role, focus, desc, challenge, features[], tech[], link, repo, imgs[], caps[], ba?{before,after}, diag?` (textos en `{es,en}`).
 
 ### Íconos

@@ -1,5 +1,7 @@
 import { useLang, useT, tx } from "../../i18n/text.js";
 import { extras } from "../../data/extras.js";
+import Picture from "../../components/ui/Picture.jsx";
+import ClipPlayer from "../../components/ui/ClipPlayer.jsx";
 import SplitText from "../../components/ui/SplitText.jsx";
 import Reveal from "../../components/ui/Reveal.jsx";
 import "./Extras.css";
@@ -20,11 +22,19 @@ export default function Extras() {
               key={i}
               i={i}
               className="pc"
-              style={{ "--r": x.rot, gridColumn: x.col, gridRow: x.row }}
+              style={{ "--r": x.rot, "--up": x.up }}
             >
               <span className="tape" aria-hidden="true" />
-              <div className="pc__ph" style={{ "--bg": x.bg, "--fg": x.fg }}>
-                {tx(x.word, lang)}
+              <div className="pc__ph">
+                {x.clip ? (
+                  <ClipPlayer src={x.clip.src} poster={x.clip.poster} label={tx(x.title, lang)} />
+                ) : (
+                  <Picture
+                    src={x.img}
+                    alt={tx(x.alt, lang)}
+                    sizes="(max-width: 760px) 46vw, 380px"
+                  />
+                )}
               </div>
               <figcaption>
                 {tx(x.title, lang)}

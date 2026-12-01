@@ -20,7 +20,7 @@ export const en = {
     tagline: "Portfolio of a fullstack developer and artist.",
     inThisIssue: "In this issue",
     extrasTitle: "Extras",
-    extrasDesc: "Photography, characters and illustration",
+    extrasDesc: "Photography, illustration, stop motion and animation",
     lead: "Building robust, aesthetic fullstack applications while exploring 3D modeling and digital illustration.",
     seeProjects: "See projects",
     contact: "Get in touch",
@@ -41,7 +41,7 @@ export const en = {
     whoami: "Celeste Aguilar Lara — fullstack developer and artist",
     miau: "=^.^=  hi!",
     opening: "→ opening",
-    seeHint: "try: see miauchat, see expo-lmad or see pixplore",
+    seeHint: "try: see kairo, see vinculapsi or see miauchat",
     unknown: (c) => `I don't know “${c}”. type help`,
   },
   lang: {
@@ -73,7 +73,9 @@ export const en = {
   },
   extras: {
     title: <>Just for <em>fun</em></>,
-    sub: "Photography, characters, illustration and multimedia: personal projects outside of work.",
+    sub: "Photography, illustration, stop motion, animation and rigging: personal and university projects.",
+    play: "Play excerpt",
+    pause: "Pause excerpt",
   },
   contact: {
     title: <>Got an <em>idea</em>?</>,

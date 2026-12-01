@@ -20,7 +20,7 @@ export const es = {
     tagline: "Portafolio de desarrolladora fullstack y artista.",
     inThisIssue: "En este número",
     extrasTitle: "Extras",
-    extrasDesc: "Fotografía, personajes e ilustración",
+    extrasDesc: "Fotografía, ilustración, stop motion y animación",
     lead: "Construyendo aplicaciones fullstack robustas y estéticas mientras exploro el modelado 3D y la ilustración digital.",
     seeProjects: "Ver proyectos",
     contact: "Contactar",
@@ -41,7 +41,7 @@ export const es = {
     whoami: "Celeste Aguilar Lara — desarrolladora fullstack y artista",
     miau: "=^.^=  ¡hola!",
     opening: "→ abriendo",
-    seeHint: "prueba: ver miauchat, ver expo-lmad o ver pixplore",
+    seeHint: "prueba: ver kairo, ver vinculapsi o ver miauchat",
     unknown: (c) => `no conozco “${c}”. escribe help`,
   },
   lang: {
@@ -73,7 +73,9 @@ export const es = {
   },
   extras: {
     title: <>Por <em>gusto</em></>,
-    sub: "Fotografía, personajes, ilustración y multimedia: proyectos personales al margen del trabajo.",
+    sub: "Fotografía, ilustración, stop motion, animación y rigging: proyectos personales y de la carrera.",
+    play: "Reproducir fragmento",
+    pause: "Pausar fragmento",
   },
   contact: {
     title: <>¿Tienes una <em>idea</em>?</>,
