@@ -136,14 +136,16 @@ export const projects = [
     cats: ["trabajo"],
     year: 2026,
     title: "Bot de marketing",
-    product: { es: "Bot de IA para marketing" },
-    role: { es: "Desarrolladora · arquitectura" },
-    focus: { es: "Arquitectura modular, reutilización y escalabilidad" },
+    product: { es: "Bot de IA para marketing", en: "AI marketing bot" },
+    role: { es: "Desarrolladora · arquitectura", en: "Developer · architecture" },
+    focus: { es: "Arquitectura modular, reutilización y escalabilidad", en: "Modular architecture, reuse and scalability" },
     desc: {
       es: "Reestructuración de un bot de marketing para convertir su arquitectura en una base reutilizable para los siguientes bots de la empresa.",
+      en: "Restructuring a marketing bot so its architecture becomes a reusable base for the company's next bots.",
     },
     challenge: {
       es: "Generalizar la arquitectura sin rehacer el bot desde cero y sin romper lo que ya funcionaba en producción.",
+      en: "Generalizing the architecture without rebuilding the bot from scratch or breaking what already worked in production.",
     },
     features: {
       es: [
@@ -151,6 +153,12 @@ export const projects = [
         "Configuración por bot en lugar de código duplicado.",
         "Integraciones desacopladas para sumar nuevos canales.",
         "Guía para que el equipo cree bots nuevos sobre la misma base.",
+      ],
+      en: [
+        "Shared core separated from each bot's logic.",
+        "Per-bot configuration instead of duplicated code.",
+        "Decoupled integrations to add new channels.",
+        "A guide so the team can build new bots on the same base.",
       ],
     },
     tech: ["Node.js", "Express", "Git", "GitHub"],
@@ -166,14 +174,16 @@ export const projects = [
     cats: ["trabajo"],
     year: 2025,
     title: "Panel de reportes",
-    product: { es: "Herramienta interna" },
-    role: { es: "Desarrolladora fullstack" },
-    focus: { es: "Automatización de datos y visualización" },
+    product: { es: "Herramienta interna", en: "Internal tool" },
+    role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
+    focus: { es: "Automatización de datos y visualización", en: "Data automation and visualization" },
     desc: {
       es: "Herramienta interna que junta datos de varias fuentes y los muestra en un panel para el equipo, sin armar reportes a mano.",
+      en: "Internal tool that gathers data from several sources and shows it on a dashboard for the team, with no hand-built reports.",
     },
     challenge: {
       es: "Unificar datos que vivían en lugares distintos y dejar un flujo que corra solo, sin depender de que alguien arme el reporte cada semana.",
+      en: "Unifying data that lived in different places and leaving a flow that runs on its own, without someone building the report every week.",
     },
     features: {
       es: [
@@ -181,6 +191,12 @@ export const projects = [
         "Actualización automática programada.",
         "Panel con filtros por periodo y área.",
         "Exportación para compartir con otros equipos.",
+      ],
+      en: [
+        "Connects to several data sources.",
+        "Scheduled automatic updates.",
+        "Dashboard with filters by period and area.",
+        "Export to share with other teams.",
       ],
     },
     tech: ["Laravel", "MySQL", "JavaScript"],
@@ -194,14 +210,16 @@ export const projects = [
     cats: ["frontend"],
     year: 2025,
     title: "Portal escolar",
-    product: { es: "Rediseño de sitio institucional" },
-    role: { es: "Diseño UI y frontend" },
-    focus: { es: "Arquitectura de información, accesibilidad y diseño responsive" },
+    product: { es: "Rediseño de sitio institucional", en: "Institutional site redesign" },
+    role: { es: "Diseño UI y frontend", en: "UI design and frontend" },
+    focus: { es: "Arquitectura de información, accesibilidad y diseño responsive", en: "Information architecture, accessibility and responsive design" },
     desc: {
       es: "Rediseño de un portal escolar saturado de avisos y enlaces, para que alumnos y docentes encuentren trámites y horarios en pocos clics.",
+      en: "Redesign of a school portal overloaded with notices and links, so students and teachers find procedures and schedules in a few clicks.",
     },
     challenge: {
       es: "Ordenar años de contenido acumulado sin perder información, y lograr que el sitio funcione bien en celular, donde entra la mayoría.",
+      en: "Organizing years of accumulated content without losing information, and making the site work well on phones, where most people visit.",
     },
     features: {
       es: [
@@ -210,12 +228,21 @@ export const projects = [
         "Diseño responsive pensado primero para celular.",
         "Contraste y tamaños revisados para accesibilidad.",
       ],
+      en: [
+        "Menu cut from 11 to 4 sections.",
+        "Procedure finder with clear steps.",
+        "Mobile-first responsive design.",
+        "Contrast and sizes reviewed for accessibility.",
+      ],
     },
     tech: ["Figma", "HTML", "CSS", "JavaScript"],
     link: "",
     repo: "",
     imgs: [images.rediseno1, images.rediseno2],
-    caps: { es: ["Inicio con accesos directos a lo más buscado", "Lista de trámites con acciones claras"] },
+    caps: {
+      es: ["Inicio con accesos directos a lo más buscado", "Lista de trámites con acciones claras"],
+      en: ["Home with shortcuts to the most searched items", "Procedure list with clear actions"],
+    },
     ba: { before: images.redisenoAntes, after: images.rediseno1 },
   },
   {
@@ -224,12 +251,16 @@ export const projects = [
     cats: ["fullstack"],
     year: 2025,
     title: "Recetario",
-    product: { es: "App web de recetas" },
-    role: { es: "Desarrolladora fullstack" },
-    focus: { es: "CRUD, búsqueda y diseño de tarjetas" },
-    desc: { es: "App para guardar y buscar recetas propias, con porciones, tiempos y pasos ordenados." },
+    product: { es: "App web de recetas", en: "Recipe web app" },
+    role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
+    focus: { es: "CRUD, búsqueda y diseño de tarjetas", en: "CRUD, search and card design" },
+    desc: {
+      es: "App para guardar y buscar recetas propias, con porciones, tiempos y pasos ordenados.",
+      en: "App to save and search your own recipes, with servings, times and ordered steps.",
+    },
     challenge: {
       es: "Hacer que capturar una receta fuera tan rápido como anotarla en papel, y que buscar por ingrediente diera resultados útiles.",
+      en: "Making entering a recipe as fast as jotting it on paper, and making ingredient search return useful results.",
     },
     features: {
       es: [
@@ -238,12 +269,18 @@ export const projects = [
         "Ajuste automático de porciones.",
         "Colecciones para organizar favoritas.",
       ],
+      en: [
+        "Add and edit recipes with photos.",
+        "Search by name or ingredient.",
+        "Automatic serving adjustment.",
+        "Collections to organize favorites.",
+      ],
     },
     tech: ["React", "Node.js", "Express", "MySQL"],
     link: "",
     repo: "",
     imgs: [images.recetario1, images.recetario2],
-    caps: { es: ["Listado de recetas en tarjetas", "Detalle con ingredientes y pasos"] },
+    caps: { es: ["Listado de recetas en tarjetas", "Detalle con ingredientes y pasos"], en: ["Recipe list as cards", "Detail with ingredients and steps"] },
   },
   {
     slug: "cafe-nube",
@@ -251,12 +288,16 @@ export const projects = [
     cats: ["frontend"],
     year: 2024,
     title: "Café Nube",
-    product: { es: "Landing para cafetería" },
-    role: { es: "Diseño y maquetación" },
-    focus: { es: "Identidad visual, landing y menú responsive" },
-    desc: { es: "Landing para una cafetería de especialidad: portada, menú con precios y cómo llegar." },
+    product: { es: "Landing para cafetería", en: "Coffee shop landing page" },
+    role: { es: "Diseño y maquetación", en: "Design and layout" },
+    focus: { es: "Identidad visual, landing y menú responsive", en: "Visual identity, landing page and responsive menu" },
+    desc: {
+      es: "Landing para una cafetería de especialidad: portada, menú con precios y cómo llegar.",
+      en: "Landing page for a specialty coffee shop: hero, priced menu and directions.",
+    },
     challenge: {
       es: "Transmitir el ambiente del lugar con pocos elementos y que el menú se leyera cómodo en celular.",
+      en: "Conveying the place's atmosphere with few elements and keeping the menu comfortable to read on a phone.",
     },
     features: {
       es: [
@@ -265,12 +306,18 @@ export const projects = [
         "Sección de ubicación y horarios.",
         "Carga rápida sin librerías pesadas.",
       ],
+      en: [
+        "Hero with the coffee shop's pitch.",
+        "Two-column menu that stacks on phones.",
+        "Location and opening hours section.",
+        "Fast loading with no heavy libraries.",
+      ],
     },
     tech: ["HTML", "CSS", "JavaScript", "Figma"],
     link: "",
     repo: "",
     imgs: [images.cafeteria1, images.cafeteria2],
-    caps: { es: ["Portada", "Menú con precios"] },
+    caps: { es: ["Portada", "Menú con precios"], en: ["Hero", "Priced menu"] },
   },
   {
     slug: "inventario",
@@ -279,14 +326,16 @@ export const projects = [
     cats: ["fullstack", "trabajo"],
     year: 2024,
     title: "Inventario",
-    product: { es: "Sistema de inventario" },
-    role: { es: "Desarrolladora fullstack" },
-    focus: { es: "Dashboard, roles y reportes" },
+    product: { es: "Sistema de inventario", en: "Inventory system" },
+    role: { es: "Desarrolladora fullstack", en: "Fullstack developer" },
+    focus: { es: "Dashboard, roles y reportes", en: "Dashboard, roles and reports" },
     desc: {
       es: "Sistema web para reemplazar una hoja de cálculo de inventario por un panel con entradas, salidas y alertas de stock.",
+      en: "Web system replacing an inventory spreadsheet with a dashboard for stock in, stock out and low-stock alerts.",
     },
     challenge: {
       es: "Migrar datos de una hoja de cálculo desordenada sin perder historial, y que el equipo adoptara el sistema sin capacitación larga.",
+      en: "Migrating data from a messy spreadsheet without losing history, and getting the team to adopt the system without long training.",
     },
     features: {
       es: [
@@ -295,12 +344,18 @@ export const projects = [
         "Alertas de stock bajo.",
         "Exportación de reportes mensuales.",
       ],
+      en: [
+        "Daily indicators at a glance.",
+        "Stock in and stock out records.",
+        "Low-stock alerts.",
+        "Monthly report export.",
+      ],
     },
     tech: ["Laravel", "MySQL", "JavaScript"],
     link: "",
     repo: "",
     imgs: [images.inventario1],
-    caps: { es: ["Panel de resumen"] },
+    caps: { es: ["Panel de resumen"], en: ["Summary dashboard"] },
     ba: { before: images.inventarioAntes, after: images.inventario1 },
   },
   // Komorebi: aún no listo. Imagen en assets/img/projects/komorebi-1.png (agregarla a images.js al activarlo).

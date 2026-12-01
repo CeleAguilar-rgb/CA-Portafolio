@@ -1,4 +1,4 @@
-// Textos de interfaz en español. La versión en inglés llega en la fase 6 (en.js, mismas claves).
+// Textos de interfaz en español. en.jsx tiene las mismas claves.
 export const es = {
   nav: {
     label: "Secciones",
@@ -43,7 +43,11 @@ export const es = {
     opening: "→ abriendo",
     seeHint: "prueba: ver miauchat, ver expo-lmad o ver pixplore",
     unknown: (c) => `no conozco “${c}”. escribe help`,
-    sections: { sobre: "sobre", herramientas: "herramientas", proyectos: "proyectos", extras: "extras", contacto: "contacto" },
+  },
+  lang: {
+    label: "Idioma",
+    other: "EN",
+    switchTo: "Switch to English",
   },
   about: {
     title: <>Sobre <em>mí</em></>,

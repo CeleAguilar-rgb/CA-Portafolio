@@ -2,11 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useReducedMotion } from "motion/react";
 import { useGoToScene } from "../../engine/hooks.js";
-import { useT } from "../../i18n/text.js";
+import { useLang, useSetLang, useT } from "../../i18n/text.js";
 import { projects } from "../../data/projects.js";
 import "./Terminal.css";
 
-const SCENES = ["sobre", "herramientas", "proyectos", "extras", "contacto"];
+// Palabra (en cualquier idioma) → escena.
+const SCENES = {
+  sobre: "sobre",
+  about: "sobre",
+  herramientas: "herramientas",
+  tools: "herramientas",
+  proyectos: "proyectos",
+  projects: "proyectos",
+  extras: "extras",
+  contacto: "contacto",
+  contact: "contacto",
+};
+const SEE = ["ver", "see", "open"];
 
 /**
  * Terminal viva de la portada: escribe una presentación y luego acepta comandos
@@ -16,6 +28,8 @@ export default function Terminal() {
   const t = useT().terminal;
   const reduced = useReducedMotion();
   const goTo = useGoToScene();
+  const lang = useLang();
+  const setLang = useSetLang();
   const navigate = useNavigate();
   const [lines, setLines] = useState([]); // { text, kind, typing }
   const [ready, setReady] = useState(false);
@@ -76,12 +90,17 @@ export default function Terminal() {
     if (cmd === "help") return print(echo, [t.help, "o"]);
     if (cmd === "whoami") return print(echo, [t.whoami, "o"]);
     if (cmd === "miau") return print(echo, [t.miau, "o"]);
-    if (SCENES.includes(cmd)) {
-      print(echo, [`${t.opening} ${cmd}`, "o"]);
-      setTimeout(() => goTo(cmd), 300);
+    if (cmd === "lang") {
+      const next = arg === "es" || arg === "en" ? arg : lang === "es" ? "en" : "es";
+      setLang(next);
       return;
     }
-    if (cmd === "ver") {
+    if (SCENES[cmd]) {
+      print(echo, [`${t.opening} ${cmd}`, "o"]);
+      setTimeout(() => goTo(SCENES[cmd]), 300);
+      return;
+    }
+    if (SEE.includes(cmd)) {
       const p = projects.find((x) => x.slug === arg || x.slug.split("-")[0] === arg);
       if (p) {
         print(echo, [`${t.opening} ${p.title}`, "o"]);

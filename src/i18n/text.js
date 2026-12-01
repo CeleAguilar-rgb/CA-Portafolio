@@ -1,14 +1,21 @@
-// Acceso a textos. Por ahora solo español; en la fase 6 useLang/useT pasan a leer el LanguageProvider.
+// Acceso a textos según el idioma del LanguageProvider.
+import { useContext } from "react";
+import { LanguageContext } from "./context.js";
 import { es } from "./es.jsx";
+import { en } from "./en.jsx";
 
-const dictionaries = { es };
+const dictionaries = { es, en };
 
 export function useLang() {
-  return "es";
+  return useContext(LanguageContext).lang;
+}
+
+export function useSetLang() {
+  return useContext(LanguageContext).setLang;
 }
 
 export function useT() {
-  return dictionaries[useLang()];
+  return dictionaries[useLang()] ?? es;
 }
 
 /** Texto de un campo { es, en } (o string) en el idioma dado; si falta, cae a español. */

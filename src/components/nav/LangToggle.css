@@ -1,0 +1,36 @@
+.lang-toggle {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 900 13px var(--font-body);
+  letter-spacing: 0.04em;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.lang-toggle:hover {
+  border-color: var(--caramel);
+  background: var(--caramel);
+  color: var(--ink);
+}
+
+/* En la página de proyecto (sin nav): esquina superior derecha. */
+.lang-toggle--floating {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: var(--z-nav);
+  border-color: rgba(243, 236, 224, 0.35);
+  background: rgba(46, 41, 38, 0.6);
+  color: var(--paper);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}

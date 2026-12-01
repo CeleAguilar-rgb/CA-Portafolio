@@ -158,3 +158,11 @@ html[data-navtone="ink"] .site-nav__menu:hover {
     display: none;
   }
 }
+
+.site-nav__lang {
+  min-width: 38px;
+  min-height: 38px;
+  margin: 0 2px 0 6px;
+  border-color: rgba(166, 143, 118, 0.55);
+  font-size: 12px;
+}

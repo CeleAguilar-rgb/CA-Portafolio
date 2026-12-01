@@ -113,7 +113,7 @@ En la fase 4: `translations.js` reemplazado por `i18n/`; las imágenes viven en 
 ### Contenido y secciones (implementado en la fase 4)
 - Datos en `src/data/`: `projects.js` (con `projectBySlug`, `projectsByYear`, `coverProjects`), `tools.js`, `experience.js`, `extras.js`, `site.js` (correo, GitHub, LinkedIn, `cv` vacío hasta tener el PDF), `toolIcons.js`, `images.js`.
 - Imágenes: importar en `data/images.js` con `?shot` (capturas) o `?portrait` y pintarlas con `<Picture>`; los presets están en `vite.config.js`.
-- Textos de interfaz en `i18n/es.jsx` (puede llevar JSX para `<em>`); se leen con `useT()`. Campos de contenido `{ es, en }` se leen con `tx(campo, lang)`. `useLang()` devuelve `"es"` hasta la fase 6.
+- Textos de interfaz en `i18n/es.jsx` y `i18n/en.jsx` (mismas claves; pueden llevar JSX para `<em>`); se leen con `useT()`. Campos de contenido `{ es, en }` se leen con `tx(campo, lang)` (si falta `en`, cae a `es`).
 - Secciones en `src/sections/*`; `pages/Magazine.jsx` las monta, cada una dentro de su `<Scene>`.
 - Diagramas de casos de trabajo: `components/ui/Diagram.jsx` (`arch`, `flow`).
 - `Button` (`components/ui/Button.jsx`): `href` con `/` usa el router, `#` lo resuelve el motor, `http` abre fuera; `magnetic` solo con mouse.
@@ -127,11 +127,19 @@ En la fase 4: `translations.js` reemplazado por `i18n/`; las imágenes viven en 
 - Cortina entre rutas: `transition/RouteTransition.jsx` usa `useBlocker` para retener la navegación (links y atrás/adelante) hasta que `Curtain` tapa la pantalla, deja pasar y destapa al montarse la ruta nueva. Solo cambia de ruta, no de hash. Con movimiento reducido no hay cortina. `Curtain` usa Web Animations API (no motion).
 - `history.scrollRestoration = "manual"` (en `main.jsx`): el scroll lo manejan el motor y la cortina.
 
+### Idioma (implementado en la fase 6)
+- `i18n/LanguageProvider.jsx` (en `RootLayout`): `?lang=` → localStorage (`lang`) → idioma del navegador (español si empieza con `es`, si no inglés). Actualiza `<html lang>`. Al cambiar a mano se borra `?lang=` de la URL.
+- Hooks en `i18n/text.js`: `useLang()`, `useSetLang()`, `useT()`, `tx()`.
+- `LangToggle` (`components/nav/`): en el nav de la revista y flotante arriba a la derecha en la página de proyecto. Muestra el idioma al que cambia.
+- Terminal: comandos en ambos idiomas (`sobre`/`about`, `ver`/`see`…) y `lang [es|en]`.
+- Los diagramas (`Diagram.jsx`) traen sus etiquetas en ambos idiomas.
+- Al agregar texto nuevo: clave en `es.jsx` y `en.jsx`, o campo `{ es, en }` en `data/`.
+
 ## Orden de implementación
 1. ~~Limpieza + tokens + fuentes + esqueleto de rutas.~~ (hecha)
 2. ~~Motor con escenas vacías.~~ (hecha; incluye el port de las 6 transiciones con calidad baja en táctil)
 3. ~~Afinar transiciones y movimiento de escena (letras voladoras de la portada, reveals con motion, revisar el iris tinta sobre tinta del colofón).~~ (hecha)
 4. ~~Secciones con contenido.~~ (hecha)
 5. ~~Página de proyecto + curtain.~~ (hecha)
-6. Inglés.
+6. ~~Inglés.~~ (hecha)
 7. Pase de rendimiento en celular real.

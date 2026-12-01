@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useActiveScene } from "../../engine/hooks.js";
 import { useT } from "../../i18n/text.js";
 import IndexOverlay from "./IndexOverlay.jsx";
+import LangToggle from "./LangToggle.jsx";
 import "./Nav.css";
 
 // La escena del colofón cuenta como "contacto" para el nav.
@@ -62,6 +63,7 @@ export default function Nav() {
             </a>
           ))}
         </div>
+        <LangToggle className="site-nav__lang" />
         <a className="site-nav__cta" href="#contacto">
           {t.cta}
         </a>

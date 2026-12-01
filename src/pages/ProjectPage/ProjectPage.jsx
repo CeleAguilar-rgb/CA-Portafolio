@@ -9,6 +9,7 @@ import BrowserFrame from "../../components/ui/BrowserFrame.jsx";
 import Picture from "../../components/ui/Picture.jsx";
 import Diagram from "../../components/ui/Diagram.jsx";
 import Colophon from "../../sections/Colophon/Colophon.jsx";
+import LangToggle from "../../components/nav/LangToggle.jsx";
 import Gallery from "./Gallery.jsx";
 import BeforeAfter from "./BeforeAfter.jsx";
 import TechSheet from "./TechSheet.jsx";
@@ -64,6 +65,7 @@ function Report({ project: p }) {
   return (
     <div className="report">
       <title>{`${p.title} · Celeste Aguilar`}</title>
+      <LangToggle className="lang-toggle--floating" />
       <Link className="report__back" to="/#proyectos">
         {t.back}
       </Link>
