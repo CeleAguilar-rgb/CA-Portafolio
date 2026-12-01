@@ -1,0 +1,42 @@
+.scene-dots {
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  z-index: var(--z-dots);
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  transform: translateY(-50%);
+  color: var(--ink);
+  transition: color 0.4s;
+  pointer-events: none;
+}
+
+html[data-navtone="ink"] .scene-dots {
+  color: var(--paper);
+}
+
+.scene-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.35;
+  transition:
+    height 0.45s var(--ease-spring),
+    opacity 0.3s,
+    background 0.3s;
+}
+
+.scene-dots i.is-on {
+  height: 24px;
+  opacity: 1;
+  background: var(--caramel);
+}
+
+@media (max-width: 940px) {
+  body.stage .scene-dots {
+    display: flex;
+  }
+}

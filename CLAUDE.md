@@ -93,10 +93,18 @@ Queda: `src/data/translations.js` (v1) se reemplaza por `i18n/` en la fase 6; la
 - Fuentes: familias `"Fraunces Variable"` y `"Nunito Variable"` (fontsource). La Fraunces latina normal se precarga desde `main.jsx`.
 - Dev server para el navegador integrado: `.claude/launch.json` (`vite-dev`, puerto 5173).
 
+### Motor (implementado en la fase 2)
+- `engine/sceneEngine.js` es JS puro (sin React); `SceneEngineProvider` lo monta y `Scene` registra cada escena. Hooks en `engine/hooks.js`.
+- El suavizado (lerp) solo aplica con `pointer: fine`; en táctil el scroll es directo para que siga al dedo.
+- Al recalcular (resize, fuentes, cambio de alto del contenido) el motor conserva la escena y la fracción de su tramo; no hace falta re-posicionar a mano.
+- Escribe en `<html>`: `data-navtone` (tono de la escena actual) y `--scroll-progress` (lo usa `ProgressBar`).
+- Los enlaces `<a href="#escena">` los intercepta el motor. Los de ruta (`/#proyectos`) los resuelve `HashSync` en `Magazine.jsx`: salto instantáneo al montar, animado si cambia el hash después. Ojo con StrictMode: no usar refs tipo "primera vez" en efectos.
+- Para probarlo en el navegador integrado, el panel debe estar visible (oculto, rAF se pausa y `innerHeight` vale 0).
+
 ## Orden de implementación
 1. ~~Limpieza + tokens + fuentes + esqueleto de rutas.~~ (hecha)
-2. Motor con escenas vacías.
-3. Transiciones.
+2. ~~Motor con escenas vacías.~~ (hecha; incluye el port de las 6 transiciones con calidad baja en táctil)
+3. Afinar transiciones y movimiento de escena (letras voladoras de la portada, reveals con motion, revisar el iris tinta sobre tinta del colofón).
 4. Secciones con contenido.
 5. Página de proyecto + curtain.
 6. Inglés.

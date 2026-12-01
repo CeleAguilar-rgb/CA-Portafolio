@@ -1,0 +1,49 @@
+.scene {
+  position: relative;
+}
+
+.scene[data-tone="paper"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.scene[data-tone="ink"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.scene__inner {
+  min-height: 100%;
+}
+
+/* Modo escenario: todas las escenas fijas; solo se ven la activa y la de abajo. */
+body.stage .scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transform-origin: 50% 50%;
+}
+
+body.stage .scene.is-visible {
+  visibility: visible;
+}
+
+body.stage .scene__inner {
+  will-change: transform;
+}
+
+/* Oscurecido de la escena que queda debajo. */
+body.stage .scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #0b0908;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+}
+
+.scene-spacer {
+  pointer-events: none;
+}

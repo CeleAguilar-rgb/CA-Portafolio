@@ -1,0 +1,56 @@
+/* Provisional (fase 2): escenas de relleno. */
+.ph-scene {
+  min-height: 100svh;
+  padding: clamp(100px, 14vh, 150px) var(--gutter) clamp(70px, 10vh, 120px);
+}
+
+.ph-scene__kick {
+  display: inline-flex;
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  border: 1.5px dashed currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+[data-tone="paper"] .ph-scene__kick {
+  color: var(--leather);
+}
+
+[data-tone="ink"] .ph-scene__kick {
+  color: var(--caramel);
+}
+
+.ph-scene__title {
+  font-size: clamp(54px, 10vw, 150px);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s,
+    transform 0.9s var(--ease-out);
+}
+
+.ph-scene.is-in .ph-scene__title {
+  opacity: 1;
+  transform: none;
+}
+
+.ph-scene__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 800;
+}
+
+.ph-scene__tall p {
+  max-width: 52ch;
+  margin: 0;
+  padding: 40px 0;
+  border-top: 1px solid rgba(28, 25, 23, 0.2);
+  font-size: 19px;
+}
