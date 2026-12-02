@@ -1,5 +1,6 @@
 // Nombre de herramienta → ícono (Simple Icons vía react-icons). Import explícito para empaquetar solo estos.
 import {
+  SiAutodeskmaya,
   SiBlender,
   SiCss,
   SiExpress,
@@ -63,4 +64,15 @@ export const toolIcons = {
   n8n: SiN8N,
   "TanStack Query": SiReactquery,
   SQLite: SiSqlite,
+  Maya: SiAutodeskmaya,
+};
+
+// Sin ícono en Simple Icons (Adobe los retiró; los demás no existen): monograma elegido a mano.
+export const toolMonos = {
+  Photoshop: "Ps",
+  LLMs: "AI",
+  OpenClaw: "OC",
+  "REST APIs": "{}",
+  Metricool: "Mc",
+  ImageKit: "IK",
 };
